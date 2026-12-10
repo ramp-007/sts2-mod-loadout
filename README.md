@@ -5,12 +5,16 @@
 <h1 align="center">STS2 Mod Loadout</h1>
 
 <p align="center">
+  English | <a href="README.ja.md">日本語</a>
+</p>
+
+<p align="center">
   A free, open-source <strong>Slay the Spire 2 mod manager</strong> focused on
   fast launches, shareable modpacks, source-aware updates, and safe backups.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/current-1.8.3-f4bf4f" alt="Current release: 1.8.3" />
+  <img src="https://img.shields.io/badge/version-1.0.0-f4bf4f" alt="Version: 1.0.0" />
   <img src="https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white" alt="Windows" />
   <img src="https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white" alt="macOS" />
   <img src="https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black" alt="Linux" />
@@ -30,6 +34,8 @@
   <code>.sts2loadout</code> files, <code>&lt;user&gt;/sts2loadout-packs</code> repos) is intentionally
   incompatible with the original.
 </p>
+
+> **Note:** Release builds are not published yet. Until they appear on Releases, use **Build from source** below. In-app auto-update is currently disabled.
 
 <p align="center">
   <img src="docs/screenshots/hero-home.png?v=2" alt="STS2 Mod Loadout Home view with the current top bar interface and fake modpack data" width="960" />
@@ -101,7 +107,7 @@ STS2 Mod Loadout does not include telemetry. GitHub sign-in is only needed for p
 
 ### Windows
 
-Use the setup `.exe` for the normal installed app and updater flow, or the portable `.zip` if you want a self-contained folder. Unsigned hobby apps can trigger generic antivirus warnings; releases are built publicly by GitHub Actions from this repository.
+Use the setup `.exe` for the normal installed app, or the portable `.zip` if you want a self-contained folder. Unsigned hobby apps can trigger generic antivirus warnings; releases are built publicly by GitHub Actions from this repository.
 
 ### macOS
 
@@ -132,7 +138,7 @@ npm run tauri dev
 npm run tauri build
 ```
 
-Frontend code lives in `src/`, Rust backend code lives in `src-tauri/`, and Tauri command bindings are exposed to TypeScript through `src/hooks/useTauri.ts`.
+Frontend code lives in `src/` and Rust backend code lives in `src-tauri/`.
 
 </details>
 
@@ -146,7 +152,7 @@ Bundled languages are English and Simplified Chinese. Translation accuracy depen
 Credits:
 
 - Simplified Chinese translation: initial work by [@xiatinfeng](https://github.com/xiatinfeng).
-- Russian localization, QA, and feature ideas: [@Solomag](https://github.com/Solomag).
+- Russian localization (since removed from the app), QA, and feature ideas: [@Solomag](https://github.com/Solomag).
 
 </details>
 
