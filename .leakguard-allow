@@ -1,0 +1,7 @@
+personal|src/components/DiagnosticBundle.test.tsx|ログのパスを伏せる処理のテスト。利用者名は架空のもの
+personal|src/components/DiagnosticBundle.tsx|空白を含む Windows の利用者名の例を書いたコメント（架空の名前）
+personal|src/App.test.tsx|ログのパスの表示のテスト。架空の利用者名
+personal|src/components/LogsViewer.test.tsx|ログのパスの表示のテスト。架空の利用者名
+personal|src/views/Profiles.test.tsx|パスの表示のテスト。架空の利用者名
+personal|src/views/Settings.tsx|Nexus の API キー画面への URL（users/myaccount は Nexus 側の固定のパス）
+personal|src-tauri/src/bug_report.rs|URL から利用者情報を外すテスト。h.example.com は例示用のドメイン

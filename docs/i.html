@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Install modpack — STS2 Mod Loadout</title>
+<meta name="robots" content="noindex" />
+<!-- This page is the HTTPS bridge for `sts2loadout://import/<owner>/<code>` deep
+     links. Discord, Slack, iMessage etc. don't auto-linkify custom URL
+     schemes — only http/https — so we ship friends an HTTPS URL pointing
+     here, and the page fires the sts2loadout:// for them (with download
+     fallbacks for everyone who doesn't have the manager yet).
+     URL shape: /i.html?c=<owner>/<code>  (dashes optional in <code>) -->
+<link rel="canonical" href="https://ramp-007.github.io/sts2-mod-loadout/i.html" />
+
+<!-- OpenGraph — so Discord renders a preview card next to the link instead
+     of a bare URL. Keeps the share message looking like a "click to
+     install" CTA instead of mystery-meat. -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Install this Slay the Spire 2 modpack" />
+<meta property="og:description" content="Click to install in the STS2 Mod Loadout. If you don't have it yet, the page will walk you through getting it." />
+<meta property="og:image" content="https://ramp-007.github.io/sts2-mod-loadout/screenshots/hero-home.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="800" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<style>
+  :root {
+    --bg: oklch(0.16 0.04 280);
+    --panel: oklch(0.20 0.04 280);
+    --line: oklch(0.28 0.05 280);
+    --ink: oklch(0.92 0.02 285);
+    --mute: oklch(0.72 0.02 285);
+    --gold: oklch(0.78 0.13 80);
+    --gold-ink: oklch(0.18 0.04 285);
+    --gf: oklch(0.78 0.13 165);
+    --gf-tint: oklch(0.30 0.06 165 / 0.18);
+    --err: oklch(0.78 0.16 25);
+    --err-tint: oklch(0.55 0.13 25 / 0.12);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 560px; margin: 0 auto; padding: 64px 24px 80px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+  header img { width: 56px; height: 56px; border-radius: 12px; }
+  h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+  .tag { font-size: 13.5px; color: var(--mute); margin-top: 2px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 18px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--mute);
+    margin-bottom: 8px;
+  }
+  .code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gf);
+    margin-bottom: 16px;
+    word-break: break-all;
+  }
+  p { line-height: 1.55; margin: 0 0 12px; color: var(--mute); font-size: 14px; }
+  p strong { color: var(--ink); font-weight: 600; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold); color: var(--gold-ink);
+    border-radius: 8px; padding: 12px 22px;
+    font-weight: 600; font-size: 14.5px;
+    margin: 4px 8px 4px 0;
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .cta:hover { background: oklch(0.83 0.13 80); }
+  .cta-secondary {
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .cta-secondary:hover { background: oklch(0.24 0.05 280); }
+  .err {
+    background: oklch(0.55 0.13 25 / 0.10);
+    border: 1px solid oklch(0.55 0.13 25 / 0.35);
+    color: oklch(0.86 0.10 25);
+  }
+  .copy-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+    margin-top: 8px;
+  }
+  .copy-row input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+  }
+  .copy-row button {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 0 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+  }
+  .copy-row button:hover { background: oklch(0.24 0.05 280); }
+  footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--mute); text-align: center; }
+  footer a { color: var(--gold); }
+  a { color: var(--gold); }
+  .small { font-size: 12.5px; color: var(--mute); margin-top: 12px; }
+
+  /* ── Post-click feedback banner ───────────────────────────────────
+     Replaces the previous "small grey line beneath the button" UX
+     where the user got no clear signal that anything was happening.
+     Now the click flips the page into one of three states: opening
+     (spinner + "Looking for the manager"), success (Did-it-work
+     confirmed by the user), or fallback (after a short timer the
+     button stays available + the install section gets emphasized).
+  */
+  .status-banner {
+    display: none;
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .status-banner.is-visible { display: block; }
+  .status-banner.is-opening {
+    background: var(--gf-tint);
+    border-color: oklch(0.66 0.13 165 / 0.55);
+  }
+  .status-banner.is-stalled {
+    background: oklch(0.55 0.13 50 / 0.10);
+    border-color: oklch(0.55 0.13 50 / 0.35);
+  }
+  .status-banner-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .status-banner-body {
+    font-size: 13px;
+    color: var(--mute);
+    line-height: 1.55;
+    margin: 0;
+  }
+  .status-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .status-banner-actions .cta {
+    font-size: 13px;
+    padding: 8px 14px;
+    margin: 0;
+  }
+
+  /* CSS-only spinner — matches the "opening" state's gf-tint accent. */
+  .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid oklch(0.78 0.13 165 / 0.30);
+    border-top-color: var(--gf);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Install section grows a subtle highlight after the click times out
+     so the user's eye lands on it without us having to scroll. */
+  .install-section {
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+  .install-section.is-emphasized {
+    border-color: oklch(0.66 0.13 165 / 0.55);
+    box-shadow: 0 0 0 3px oklch(0.66 0.13 165 / 0.18);
+  }
+  .install-section-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--mute);
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="STS2 Mod Loadout icon" />
+    <div>
+      <h1>Install modpack</h1>
+      <div class="tag">via STS2 Mod Loadout</div>
+    </div>
+  </header>
+
+  <div id="card-invalid" class="card err" style="display:none">
+    <div class="eyebrow" style="color: oklch(0.86 0.10 25)">Couldn't read the code</div>
+    <p>This link is missing the share code, or the code is malformed. A valid share link looks like:</p>
+    <p><code>https://ramp-007.github.io/sts2-mod-loadout/i.html?c=<strong>username/AA5A-315D-61AE</strong></code></p>
+    <p>Ask your friend to copy a fresh link from the app — Home → share code chip → <strong>Copy link</strong>.</p>
+  </div>
+
+  <div id="card-valid" class="card" style="display:none">
+    <div class="eyebrow">Share code</div>
+    <div class="code" id="code-display">—</div>
+
+    <p><strong>If you have the manager installed:</strong> click the button — the manager will pop up with a confirm dialog showing exactly what gets installed.</p>
+
+    <button class="cta" id="open-app">Open in STS2 Mod Loadout</button>
+
+    <!-- Post-click status banner. Hidden initially; flips through
+         three states based on the click + a 3s timer. -->
+    <div class="status-banner" id="status-opening">
+      <div class="status-banner-title">
+        <span class="spinner" aria-hidden="true"></span>
+        Opening STS2 Mod Loadout…
+      </div>
+      <p class="status-banner-body">
+        Your browser is firing the install handler. The manager should pop
+        up in a second with a confirm dialog. Keep an eye on your taskbar /
+        dock — it'll come forward automatically.
+      </p>
+    </div>
+
+    <div class="status-banner" id="status-stalled">
+      <div class="status-banner-title">Manager didn't open?</div>
+      <p class="status-banner-body">
+        A few seconds passed and we don't see the confirm dialog. Two
+        common reasons: the manager isn't installed on this computer yet,
+        or your browser blocked the protocol handler. Try the steps below.
+      </p>
+      <div class="status-banner-actions">
+        <button class="cta" id="retry-open">Try again</button>
+        <button class="cta cta-secondary" id="scroll-install">I need to install the manager</button>
+      </div>
+    </div>
+
+    <div class="status-banner" id="status-success" style="background: var(--gf-tint); border-color: oklch(0.66 0.13 165 / 0.55);">
+      <div class="status-banner-title" style="color: var(--gf);">Nice — the manager has the link. 🎉</div>
+      <p class="status-banner-body">
+        Switch over to the manager window and confirm the install. You can
+        close this tab.
+      </p>
+    </div>
+  </div>
+
+  <div id="install-section" class="card install-section" style="display:none">
+    <div class="install-section-eyebrow">Don't have the manager?</div>
+    <p><strong>Install takes about a minute.</strong> Grab the right installer for your OS, install it, then come back to this page and click "Open in STS2 Mod Loadout" above.</p>
+    <a class="cta cta-secondary" href="https://github.com/ramp-007/sts2-mod-loadout/releases/latest">
+      Download manager (Windows / macOS / Linux)
+    </a>
+
+    <hr style="border:0; border-top:1px solid var(--line); margin: 22px 0" />
+
+    <p><strong>Or paste the code manually.</strong> If you already have the manager open, go to Home → "Drop a code, hit Add" box and paste this:</p>
+    <div class="copy-row">
+      <input id="code-input" readonly />
+      <button id="copy-code">Copy</button>
+    </div>
+  </div>
+
+  <footer>
+    Free, open-source. <a href="https://github.com/ramp-007/sts2-mod-loadout">Project on GitHub</a>.
+  </footer>
+</main>
+
+<script>
+  // Read `?c=<owner>/<code>` from the URL. Tolerate `?code=` too just in
+  // case a curator hand-types a longer key. Accept the code with or
+  // without dashes — the manager normalizes either form. We do NOT
+  // canonicalize aggressively here because the goal is just to round-trip
+  // the raw value into the sts2loadout:// URL; the manager's own canonical
+  // share-code parser handles the rest.
+  function readCode() {
+    var params = new URLSearchParams(window.location.search);
+    var raw = (params.get('c') || params.get('code') || '').trim();
+    if (!raw) return null;
+    // Quick shape sanity check: must have a slash with non-empty halves.
+    var slash = raw.indexOf('/');
+    if (slash <= 0 || slash === raw.length - 1) return null;
+    return raw;
+  }
+
+  var code = readCode();
+  var cardInvalid = document.getElementById('card-invalid');
+  var cardValid = document.getElementById('card-valid');
+  var installSection = document.getElementById('install-section');
+
+  if (!code) {
+    cardInvalid.style.display = '';
+  } else {
+    cardValid.style.display = '';
+    installSection.style.display = '';
+    var deepUrl = 'sts2loadout://import/' + code;
+    document.getElementById('code-display').textContent = code;
+    var input = document.getElementById('code-input');
+    input.value = code;
+
+    var openBtn = document.getElementById('open-app');
+    var statusOpening = document.getElementById('status-opening');
+    var statusStalled = document.getElementById('status-stalled');
+    var statusSuccess = document.getElementById('status-success');
+    var retryBtn = document.getElementById('retry-open');
+    var scrollInstallBtn = document.getElementById('scroll-install');
+
+    var stalledTimer = null;
+    var blurFired = false;
+
+    function showBanner(which) {
+      [statusOpening, statusStalled, statusSuccess].forEach(function (el) {
+        el.classList.remove('is-visible', 'is-opening', 'is-stalled');
+      });
+      if (which) which.classList.add('is-visible');
+      if (which === statusOpening) statusOpening.classList.add('is-opening');
+      if (which === statusStalled) statusStalled.classList.add('is-stalled');
+    }
+
+    function fireDeepLink() {
+      blurFired = false;
+      showBanner(statusOpening);
+
+      // Fire the deep link. Browsers handle this differently:
+      //   - Chrome/Edge: navigates the current tab to the sts2loadout:// URL,
+      //     OS routes to the manager. If no handler, browser shows an
+      //     error inline.
+      //   - Firefox: prompts the user "Open in STS2 Mod Loadout?" with a
+      //     remember-this-choice checkbox.
+      //   - Safari (macOS): similar prompt; on iOS the protocol won't
+      //     resolve (mobile not supported).
+      // We intentionally don't use window.open() — that opens a new tab
+      // and most browsers block protocol-handler navigation in popups.
+      window.location.href = deepUrl;
+
+      // Two signals decide what happens next:
+      //
+      //  - If the OS routed the URL to the manager, the manager's window
+      //    comes forward and steals focus from the browser. That fires
+      //    `blur` / `visibilitychange:hidden` on the page. We treat
+      //    that as confirmation that SOMETHING received the URL and
+      //    flip to the success banner.
+      //
+      //  - If neither signal fires within 3.5s, we assume the protocol
+      //    didn't resolve (manager not installed, browser blocked it,
+      //    OS dialog dismissed) and flip to the stalled banner with
+      //    install + retry CTAs.
+      //
+      // Cleanup of the timer happens in both the focus-loss handler
+      // and the retry button so we don't accidentally flip stalled
+      // over a real success.
+      if (stalledTimer) { clearTimeout(stalledTimer); }
+      stalledTimer = window.setTimeout(function () {
+        if (blurFired) return; // already declared success
+        showBanner(statusStalled);
+        installSection.classList.add('is-emphasized');
+        installSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 3500);
+    }
+
+    function markSuccess() {
+      blurFired = true;
+      if (stalledTimer) { clearTimeout(stalledTimer); stalledTimer = null; }
+      showBanner(statusSuccess);
+    }
+
+    // The browser losing focus or the tab going hidden right after we
+    // fired the protocol handler is the strongest signal we have that
+    // the OS handed off to the manager. Window managers behave slightly
+    // differently across OSes; covering both events catches all the
+    // common cases (Chrome/Edge fire blur, Safari fires visibilitychange).
+    window.addEventListener('blur', function () {
+      if (statusOpening.classList.contains('is-visible')) markSuccess();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && statusOpening.classList.contains('is-visible')) markSuccess();
+    });
+
+    openBtn.addEventListener('click', fireDeepLink);
+    retryBtn.addEventListener('click', function () {
+      installSection.classList.remove('is-emphasized');
+      fireDeepLink();
+    });
+    scrollInstallBtn.addEventListener('click', function () {
+      installSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('copy-code').addEventListener('click', function () {
+      input.select();
+      navigator.clipboard.writeText(code).then(function () {
+        var btn = document.getElementById('copy-code');
+        var prev = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = prev; }, 1400);
+      }).catch(function () { /* old browser fallback uses native selection above */ });
+    });
+
+    // Auto-fire the deep link once on first load IF the user is on
+    // desktop AND we have a high-confidence guess they have the manager
+    // (we don't — there's no reliable detection). So we DON'T auto-fire.
+    // The button click is the consent step. This avoids the worst
+    // failure mode: a user lands here, the browser silently fires the
+    // protocol, nothing happens, they have no idea what to do next.
+  }
+</script>
+</body>
+</html>

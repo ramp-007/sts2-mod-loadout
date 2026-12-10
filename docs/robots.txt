@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ramp-007.github.io/sts2-mod-loadout/sitemap.xml

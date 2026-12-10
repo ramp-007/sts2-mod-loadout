@@ -1,0 +1,13 @@
+#!/bin/sh
+# leakguard-managed: last local check - every commit that is about to leave this machine. See docs/LEAK_GUARD.md
+ROOT="$(git rev-parse --show-toplevel)"
+# git hands the refs on stdin once: keep them so the local check and the leak check both see every ref
+REFS="$(cat)"
+# repo-specific extra checks: leakguard never generates or overwrites .githooks/pre-push.local (same arguments and stdin)
+if [ -f "$ROOT/.githooks/pre-push.local" ]; then printf '%s\n' "$REFS" | sh "$ROOT/.githooks/pre-push.local" "$@" || exit $?; fi
+for PY in "$ROOT/.venv/Scripts/python.exe" "$ROOT/.venv/bin/python" python3 python; do
+  # use the first interpreter that really runs (a Windows Store stub for python3 does not)
+  if "$PY" -c "import sys" >/dev/null 2>&1; then printf '%s\n' "$REFS" | "$PY" "$ROOT/scripts/leakguard.py" push "$1"; exit $?; fi
+done
+echo "leakguard: Python not found; push blocked" >&2
+exit 1

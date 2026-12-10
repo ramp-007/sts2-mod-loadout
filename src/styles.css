@@ -1,0 +1,5180 @@
+@import 'tailwindcss';
+
+/* v5 — Indigo + Ember backdrop · Gold Flat primary CTA · Single-hero home.
+   Cool indigo base for everything (panels, sidebar, chrome).
+   Ember reserved for state ("update available", active dot).
+   Gold-flat reserved for the single primary action on each surface. */
+
+@theme {
+  /* Cool base — indigo, every surface defaults here */
+  --color-background: oklch(0.16 0.04 280);
+  --color-surface: oklch(0.20 0.04 280);
+  --color-surface-hover: oklch(0.24 0.05 280);
+  --color-border: oklch(0.28 0.05 280);
+
+  /* Warm focal — gold-flat (primary action) */
+  --color-primary: oklch(0.78 0.13 80);
+  --color-primary-hover: oklch(0.83 0.13 80);
+  --color-primary-ink: oklch(0.18 0.04 285);
+
+  /* Accents */
+  --color-accent: oklch(0.65 0.16 50); /* ember — for state, not action */
+  --color-success: oklch(0.74 0.11 165);
+  --color-warning: oklch(0.78 0.13 75);
+  --color-danger: oklch(0.65 0.18 25);
+
+  /* Text */
+  --color-text: oklch(0.92 0.02 285);
+  --color-text-muted: oklch(0.72 0.02 285);
+  --color-text-dim: oklch(0.55 0.02 285);
+}
+
+/* v5 raw tokens — now scoped per theme so .gf-* classes re-theme.
+   data-theme is always present (set pre-paint by the inline script in
+   index.html), so these are never undefined at runtime. */
+:root[data-theme="dark"] {
+  --app-color-scheme: dark;
+
+  --gf:        oklch(0.78 0.13 80);
+  --gf-hov:    oklch(0.83 0.13 80);
+  --gf-ink:    oklch(0.18 0.04 285);
+  --gf-tint:   oklch(0.78 0.13 80 / 0.18);
+  --gf-line:   oklch(0.78 0.13 80 / 0.40);
+
+  --indigo-bg:    oklch(0.16 0.04 280);
+  --indigo-side:  oklch(0.12 0.04 280);
+  --indigo-top:   oklch(0.14 0.04 280);
+  --indigo-panel: oklch(0.20 0.04 280);
+  --indigo-elev:  oklch(0.24 0.05 280);
+  --indigo-deep:  oklch(0.10 0.04 280);
+  --indigo-line:  oklch(0.28 0.05 280);
+
+  --ink:        oklch(0.92 0.02 285);
+  --ink-mute:   oklch(0.72 0.02 285);
+  --ink-dim:    oklch(0.55 0.02 285);
+
+  --ember:      oklch(0.65 0.16 50);
+  --ok:         oklch(0.74 0.11 165);
+  --warn:       oklch(0.78 0.13 75);
+  --danger:     oklch(0.65 0.18 25);
+
+  /* Aliases used by batch 4 CSS — gold ramp for progress bars / wizard rail */
+  --gold:       var(--gf);
+  --gold-2:     oklch(0.83 0.13 80);
+
+  /* accent ramps — gold / amber support */
+  --gf-text:            oklch(0.86 0.13 82);
+  --gf-glow:            oklch(0.78 0.16 78);
+  --gf-shadow-hi:       oklch(0.85 0.13 78 / 0.7);
+  /* amber / warn ramp */
+  --warn-led:           oklch(0.72 0.15 70);
+  --warn-ink:           oklch(0.82 0.14 70);
+  --warn-pill-ink:      oklch(0.86 0.13 75);
+  --amber-ink:          oklch(0.85 0.12 70);
+  --amber-ink-2:        oklch(0.85 0.14 70);
+  --amber-glow:         oklch(0.78 0.16 60);
+  --ember-bright:       oklch(0.85 0.16 60);
+  --ember-edge:         oklch(0.60 0.16 60);
+  --gold-tint-base:     oklch(0.65 0.13 70);
+  --gold-pill-glow:     oklch(0.70 0.14 85);
+  /* danger / red ramp */
+  --danger-bright:      oklch(0.75 0.13 25);
+  --danger-strong:      oklch(0.78 0.13 25);
+  --danger-ink:         oklch(0.82 0.16 25);
+  --danger-ink-soft:    oklch(0.82 0.12 25);
+  --danger-ink-2:       oklch(0.85 0.12 25);
+  --danger-ink-3:       oklch(0.85 0.13 25);
+  --danger-msg:         var(--danger-text); /* alias: imperceptible dup of --danger-text */
+  --danger-text:        oklch(0.86 0.10 25);
+  --danger-edge:        oklch(0.55 0.16 25);
+  --danger-edge2:       oklch(0.55 0.18 25);
+  --danger-deep:        oklch(0.55 0.13 25);
+  --hero-fill-warm:     oklch(0.40 0.10 30); /* GitHub hero gradient warm stop */
+  --danger-fill-deep:   oklch(0.25 0.08 25);
+  --danger-line-strong: oklch(0.65 0.18 25 / 0.6);
+  /* success / green ramp */
+  --ok-bright:          oklch(0.66 0.13 165);
+  --ok-deep:            oklch(0.30 0.06 165);
+  --green-edge:         oklch(0.62 0.14 145);
+  --green-line:         oklch(0.62 0.14 145 / 0.6);
+  /* info / blue ramp */
+  --info:               oklch(0.55 0.13 250);
+  --info-ink:           oklch(0.78 0.10 250);
+  --info-ink-2:         oklch(0.75 0.10 250);
+  --info-text:          oklch(0.85 0.07 250);
+  /* nexus / source pill */
+  --nexus-ink:          oklch(0.78 0.13 55);
+  --nexus-base:         oklch(0.55 0.16 50);
+  /* indigo surface ramp (chrome, hovers, lines) */
+  --indigo-panel-2:     oklch(0.18 0.04 280);
+  --indigo-nav-hover:   oklch(0.20 0.05 280);
+  --indigo-hover:       oklch(0.22 0.04 280);
+  --indigo-hover2:      oklch(0.22 0.05 280);
+  --indigo-chip:        oklch(0.24 0.03 280);
+  --indigo-chip2:       oklch(0.28 0.04 280);
+  --indigo-btn-hover:   oklch(0.30 0.04 270);
+  --indigo-pill:        oklch(0.30 0.04 280);
+  --indigo-shimmer:     oklch(0.30 0.05 280);
+  --indigo-line2:       oklch(0.34 0.06 280);
+  --indigo-line3:       oklch(0.40 0.06 280);
+  /* blue surface ramp (copy / launch cards, H250) */
+  --blue-panel:         oklch(0.19 0.045 250);
+  --blue-hover:         oklch(0.22 0.04 250);
+  --blue-hover2:        oklch(0.22 0.05 250);
+  --blue-drag:          oklch(0.22 0.06 250);
+  --blue-line:          oklch(0.55 0.05 250);
+  /* dark wells / panel scrims (semi-transparent overlays) */
+  --panel-deep:         oklch(0.20 0.025 270);
+  --well-base:          oklch(0.10 0.02 270);
+  --well-deepest:       oklch(0.06 0.02 270);
+  --scrim-panel:        oklch(0.18 0.035 280);
+  /* pure-black scrims (do not theme) */
+  --scrim:              oklch(0 0 0 / 0.25);
+  --scrim-strong:       oklch(0 0 0 / 0.45);
+
+  /* Tailwind @theme tokens, re-pointed at the raw tokens so bg-surface /
+     text-text utilities re-theme. Overriding the emitted --color-* here wins
+     over the @theme :root defaults (higher specificity). */
+  --color-background: var(--indigo-bg);
+  --color-surface: var(--indigo-panel);
+  --color-surface-hover: var(--indigo-elev);
+  --color-border: var(--indigo-line);
+  --color-primary: var(--gf);
+  --color-primary-hover: var(--gf-hov);
+  --color-primary-ink: var(--gf-ink);
+  --color-accent: var(--ember);
+  --color-success: var(--ok);
+  --color-warning: var(--warn);
+  --color-danger: var(--danger);
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink-mute);
+  --color-text-dim: var(--ink-dim);
+}
+
+/* Light palette — hand-authored. Surfaces invert to cool off-white, text to
+   near-black indigo, accent bases darken / de-chroma for AA contrast on light,
+   and pure-black scrims stay dark in both themes. Accent "ink/text" tokens
+   (light text on dark tints in dark mode) flip to dark so they read on the
+   light tints (which derive from the bases via color-mix). */
+:root[data-theme="light"] {
+  --app-color-scheme: light;
+
+  --gf:        oklch(0.70 0.14 78);
+  --gf-hov:    oklch(0.64 0.14 78);
+  --gf-ink:    oklch(0.22 0.03 285);
+  --gf-tint:   oklch(0.70 0.14 78 / 0.20);
+  --gf-line:   oklch(0.62 0.14 78 / 0.55);
+
+  --indigo-bg:    oklch(0.965 0.006 280);
+  --indigo-side:  oklch(0.945 0.008 280);
+  --indigo-top:   oklch(0.970 0.005 280);
+  --indigo-panel: oklch(0.995 0.003 280);
+  --indigo-elev:  oklch(0.970 0.007 280);
+  --indigo-deep:  oklch(0.920 0.012 280);
+  --indigo-line:  oklch(0.870 0.012 280);
+
+  --ink:        oklch(0.25 0.02 285);
+  --ink-mute:   oklch(0.45 0.02 285);
+  --ink-dim:    oklch(0.56 0.015 285);
+
+  --ember:      oklch(0.58 0.17 50);
+  --ok:         oklch(0.55 0.13 160);
+  --warn:       oklch(0.55 0.14 68);
+  --danger:     oklch(0.55 0.20 25);
+
+  --gold:       var(--gf);
+  --gold-2:     oklch(0.76 0.13 82);
+
+  /* accent ramps — gold / amber support (text/ink tokens flip dark) */
+  --gf-text:            oklch(0.50 0.12 78);
+  --gf-glow:            oklch(0.70 0.15 78);
+  --gf-shadow-hi:       oklch(0.92 0.07 82 / 0.6);
+  /* amber / warn ramp */
+  --warn-led:           oklch(0.62 0.16 70);
+  --warn-ink:           oklch(0.50 0.12 70);
+  --warn-pill-ink:      oklch(0.48 0.12 72);
+  --amber-ink:          oklch(0.48 0.12 70);
+  --amber-ink-2:        oklch(0.50 0.13 70);
+  --amber-glow:         oklch(0.70 0.16 60);
+  --ember-bright:       oklch(0.62 0.18 55);
+  --ember-edge:         oklch(0.58 0.16 60);
+  --gold-tint-base:     oklch(0.62 0.13 75);
+  --gold-pill-glow:     oklch(0.68 0.13 85);
+  /* danger / red ramp (ink/text flip dark for light tints) */
+  --danger-bright:      oklch(0.52 0.19 25);
+  --danger-strong:      oklch(0.50 0.19 25);
+  --danger-ink:         oklch(0.50 0.20 25);
+  --danger-ink-soft:    oklch(0.52 0.16 25);
+  --danger-ink-2:       oklch(0.52 0.17 25);
+  --danger-ink-3:       oklch(0.52 0.18 25);
+  --danger-msg:         var(--danger-text); /* alias: imperceptible dup of --danger-text */
+  --danger-text:        oklch(0.48 0.16 25);
+  --danger-edge:        oklch(0.55 0.18 25);
+  --danger-edge2:       oklch(0.55 0.20 25);
+  --danger-deep:        oklch(0.54 0.16 25);
+  --hero-fill-warm:     oklch(0.88 0.05 40); /* GitHub hero gradient warm stop */
+  --danger-fill-deep:   oklch(0.48 0.18 25); /* deeper than --danger */
+  --danger-line-strong: oklch(0.55 0.20 25 / 0.7);
+  /* success / green ramp */
+  --ok-bright:          oklch(0.52 0.14 160);
+  --ok-deep:            oklch(0.48 0.12 160); /* deeper than --ok-bright */
+  --green-edge:         oklch(0.55 0.15 145);
+  --green-line:         oklch(0.52 0.15 145 / 0.7);
+  /* info / blue ramp (ink/text flip dark) */
+  --info:               oklch(0.52 0.16 255);
+  --info-ink:           oklch(0.48 0.15 255);
+  --info-ink-2:         oklch(0.48 0.15 255);
+  --info-text:          oklch(0.45 0.14 255);
+  /* nexus / source pill */
+  --nexus-ink:          oklch(0.50 0.15 50);
+  --nexus-base:         oklch(0.55 0.16 50);
+  /* indigo surface ramp — surfaces lighten, lines darken for contrast */
+  --indigo-panel-2:     oklch(0.985 0.004 280);
+  --indigo-nav-hover:   oklch(0.930 0.012 280);
+  --indigo-hover:       oklch(0.950 0.008 280);
+  --indigo-hover2:      oklch(0.945 0.010 280);
+  --indigo-chip:        oklch(0.930 0.010 280);
+  --indigo-chip2:       oklch(0.900 0.012 280);
+  --indigo-btn-hover:   oklch(0.920 0.010 270);
+  --indigo-pill:        oklch(0.920 0.012 280);
+  --indigo-shimmer:     oklch(0.940 0.008 280);
+  --indigo-line2:       oklch(0.800 0.015 280);
+  --indigo-line3:       oklch(0.720 0.020 280);
+  /* blue surface ramp (copy / launch cards, H250) */
+  --blue-panel:         oklch(0.960 0.020 250);
+  --blue-hover:         oklch(0.940 0.025 250);
+  --blue-hover2:        oklch(0.930 0.030 250);
+  --blue-drag:          oklch(0.920 0.035 250);
+  --blue-line:          oklch(0.620 0.060 250);
+  /* light wells / panel scrims (semi-transparent overlays go light) */
+  --panel-deep:         oklch(0.920 0.010 270);
+  --well-base:          oklch(0.910 0.010 270);
+  --well-deepest:       oklch(0.900 0.010 270);
+  --scrim-panel:        oklch(0.970 0.006 280);
+  /* pure-black scrims (do not theme) */
+  --scrim:              oklch(0 0 0 / 0.25);
+  --scrim-strong:       oklch(0 0 0 / 0.45);
+
+  --color-background: var(--indigo-bg);
+  --color-surface: var(--indigo-panel);
+  --color-surface-hover: var(--indigo-elev);
+  --color-border: var(--indigo-line);
+  --color-primary: var(--gf);
+  --color-primary-hover: var(--gf-hov);
+  --color-primary-ink: var(--gf-ink);
+  --color-accent: var(--ember);
+  --color-success: var(--ok);
+  --color-warning: var(--warn);
+  --color-danger: var(--danger);
+  --color-text: var(--ink);
+  --color-text-muted: var(--ink-mute);
+  --color-text-dim: var(--ink-dim);
+}
+
+/* Drive native controls (select popups, scrollbars, date pickers) from the
+   active theme so OS-drawn widgets match. accent-color brands checkboxes/
+   radios with the gold instead of the OS default blue. */
+:root {
+  color-scheme: var(--app-color-scheme, dark);
+  accent-color: var(--gf, oklch(0.78 0.13 80));
+  /* Global UI scale (#119). The Display-size slider drives --ui-scale; the
+     whole page zooms uniformly, scaling the hardcoded-px type + layout. */
+  zoom: var(--ui-scale, 1);
+  /* Text-only scale. This intentionally stays separate from webview zoom so
+     players can make copy easier to read without widening every panel. */
+  font-size: calc(16px * var(--font-scale, 1));
+}
+
+body {
+  margin: 0;
+  background-color: var(--indigo-bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: calc(14px * var(--font-scale, 1));
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--indigo-side); }
+::-webkit-scrollbar-thumb { background: var(--indigo-line); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--indigo-elev); }
+
+/* Text selection — themed to the gold accent instead of the OS-default blue,
+   which clashes with the indigo/gold palette (in both light and dark).
+   Translucent so the selected text keeps its own colour and stays readable on
+   either surface; --gf is theme-reactive, so this re-themes automatically. */
+::selection { background-color: color-mix(in oklch, var(--gf) 45%, transparent); }
+
+/* ── Custom titlebar ─────────────────────────────────────────────── */
+.gf-titlebar {
+  height: 30px;
+  background: var(--indigo-deep);
+  border-bottom: 1px solid var(--indigo-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  -webkit-app-region: drag;
+  user-select: none;
+  padding: 0 0 0 10px;
+  flex-shrink: 0;
+}
+.gf-titlebar-app {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11.5px; color: var(--ink-mute); font-weight: 500; letter-spacing: 0.2px;
+}
+.gf-titlebar-mark {
+  width: 14px; height: 14px; border-radius: 3px;
+  background: var(--gf); color: var(--gf-ink);
+  display: grid; place-items: center;
+  font-size: 9px; font-weight: 800;
+}
+.gf-titlebar-title { color: var(--ink); }
+.gf-titlebar-dev {
+  margin-inline-start: 8px; font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+  padding: 1px 5px; border-radius: 3px; background: var(--amber, #fbca04); color: #1a1a1a;
+}
+.gf-titlebar-controls { display: flex; -webkit-app-region: no-drag; }
+.gf-titlebar-btn {
+  width: 44px; height: 30px;
+  background: transparent; border: 0; color: var(--ink-mute);
+  font-size: 11px; cursor: pointer;
+  display: grid; place-items: center;
+}
+.gf-titlebar-btn:hover { background: var(--indigo-btn-hover); color: var(--ink); }
+.gf-titlebar-close:hover { background: var(--danger); color: white; }
+
+.gf-resize-handle {
+  position: absolute;
+  z-index: 80;
+  pointer-events: auto;
+}
+.gf-resize-n,
+.gf-resize-s {
+  left: 12px;
+  right: 12px;
+  height: 7px;
+}
+.gf-resize-e,
+.gf-resize-w {
+  top: 12px;
+  bottom: 12px;
+  width: 7px;
+}
+.gf-resize-n { top: 0; cursor: n-resize; }
+.gf-resize-s { bottom: 0; cursor: s-resize; }
+.gf-resize-e { right: 0; cursor: e-resize; }
+.gf-resize-w { left: 0; cursor: w-resize; }
+.gf-resize-ne,
+.gf-resize-nw,
+.gf-resize-se,
+.gf-resize-sw {
+  width: 14px;
+  height: 14px;
+}
+.gf-resize-ne { top: 0; right: 0; cursor: ne-resize; }
+.gf-resize-nw { top: 0; left: 0; cursor: nw-resize; }
+.gf-resize-se { right: 0; bottom: 0; cursor: se-resize; }
+.gf-resize-sw { left: 0; bottom: 0; cursor: sw-resize; }
+
+/* Sidebar */
+.gf-sidebar {
+  width: var(--gf-sidebar-width, 248px);
+  flex-shrink: 0;
+  position: relative;
+  background: var(--indigo-side);
+  border-inline-end: 1px solid var(--indigo-line);
+  display: flex;
+  flex-direction: column;
+  padding: 14px 10px;
+}
+.gf-side-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--indigo-line);
+}
+.gf-sidebar-resize {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  z-index: 70;
+  cursor: col-resize;
+  background: transparent;
+  transition: background 0.12s ease;
+}
+.gf-sidebar-resize:hover,
+.gf-sidebar-resize:focus-visible {
+  background: var(--gf-line);
+  outline: none;
+}
+
+/* ── Top navigation ──────────────────────────────────────────────────
+   Primary nav moved from a left sidebar into a horizontal row at the
+   start of the topbar. `.gf-topnav` is a single flex item inside
+   `.gf-top` (which wraps), so the nav cluster stays together. */
+.gf-topnav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+/* Horizontal nav items override the sidebar-era full-width / start-aligned
+   `.gf-nav` defaults below. The active indicator becomes an underline
+   instead of the sidebar's inline-start bar. */
+.gf-topnav .gf-nav { width: auto; }
+.gf-topnav .gf-nav.active::before {
+  inset-inline-start: 8px;
+  inset-inline-end: 8px;
+  top: auto; bottom: 0;
+  width: auto; height: 2px;
+}
+.gf-topnav .gf-nav-badge { margin-inline-start: 2px; }
+.gf-nav {
+  position: relative;
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px 8px 12px;
+  border-radius: 6px;
+  font-size: 13px; font-weight: 500;
+  color: var(--ink-mute);
+  cursor: pointer;
+  background: transparent; border: 0; width: 100%; text-align: start;
+  font-family: inherit;
+}
+.gf-nav:hover { background: var(--indigo-nav-hover); color: var(--ink); }
+.gf-nav.active {
+  background: var(--indigo-elev);
+  color: var(--ink);
+}
+.gf-nav.active::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0; top: 7px; bottom: 7px;
+  width: 2px;
+  background: var(--ember);
+  border-radius: 2px;
+}
+.gf-nav-icon {
+  width: 16px; height: 16px;
+  display: grid; place-items: center;
+  font-size: 12px; opacity: 0.85;
+}
+.gf-nav-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Update-count chip on a sidebar nav item — pinned to the right edge
+   so it doesn't reflow the label. Yellow to match the gold accent
+   that signals "actionable" everywhere else (update / install). */
+.gf-nav-badge {
+  margin-inline-start: auto;
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px; height: 18px;
+  padding: 0 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  border-radius: 9px;
+  background: var(--gf);
+  color: var(--gf-ink);
+  line-height: 1;
+}
+.gf-nav .gf-nav-beta {
+  /* Inline next to the label — was absolutely positioned which broke
+     once labels wider than "Browse Modpacks" (e.g. Chinese) shifted
+     past the hardcoded offset. */
+  font-size: 9px;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  padding: 1px 4px;
+  border-radius: 3px;
+  pointer-events: none;
+  flex: 0 0 auto;
+  gap: 0;
+}
+
+/* ── Display-size slider (Settings → General) ─────────────────────── */
+.gf-ui-scale { display: flex; flex-direction: column; gap: 8px; }
+.gf-ui-scale-row { display: flex; align-items: center; gap: 12px; }
+.gf-range { flex: 1; accent-color: var(--gf); cursor: pointer; }
+.gf-ui-scale-value {
+  font-size: 12px; color: var(--ink-mute);
+  min-width: 42px; text-align: end; font-variant-numeric: tabular-nums;
+}
+
+/* Activity feed on the Profiles view — followed packs with pending
+   updates. Reads as a focused worklist: header pill, then one row per
+   update with a quick "Apply" affordance. Yellow accent matches the
+   sidebar badge so the visual story (sidebar count → here → apply)
+   tracks across the surfaces. */
+.gf-activity-feed {
+  background: var(--indigo-panel);
+  border: 1px solid var(--indigo-line);
+  border-inline-start: 3px solid var(--gf);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.gf-activity-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: var(--gf);
+  margin-bottom: 8px;
+}
+.gf-activity-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--indigo-line);
+}
+.gf-activity-row:first-of-type { border-top: 0; padding-top: 4px; }
+.gf-activity-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.gf-activity-summary { font-size: 11.5px; color: var(--ink-mute); margin-top: 2px; }
+
+/* 1.7.0 T16 — modpack list as clickable cards. Replaces the legacy
+   row layout where each modpack had inline kebab + Share + Switch
+   buttons. Now clicking a card opens its detail view (Paradox-style
+   drilldown). Card buttons are <button type="button"> with no extra
+   styling so screen readers + keyboard navigation just work. */
+.gf-modpack-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  padding: 0;
+}
+.gf-modpack-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  background: var(--indigo-panel);
+  border: 1px solid var(--indigo-line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  cursor: pointer;
+  text-align: start;
+  color: var(--ink);
+  font: inherit;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+}
+.gf-modpack-card:hover {
+  border-color: var(--accent, var(--ok));
+  transform: translateY(-1px);
+}
+.gf-modpack-card:focus-visible {
+  outline: 2px solid var(--accent, var(--ok));
+  outline-offset: 2px;
+}
+.gf-modpack-card.is-active {
+  border-inline-start: 4px solid var(--ok);
+}
+.gf-modpack-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.gf-modpack-card-name {
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gf-modpack-card-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+.gf-modpack-card-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-height: 18px;
+}
+.gf-modpack-card-drift {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--warn);
+}
+/* T16 review fix — Copy chips on shared modpack cards. Compact ghost
+   icon-buttons that sit beside the share badge so users can copy the
+   share code / install link / paste-ready message directly from the
+   list without opening detail + Share modal. stopPropagation on
+   click keeps the parent card's click-to-open behavior intact. */
+.gf-modpack-card-copy-chips {
+  display: inline-flex;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+.gf-modpack-card-copy-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--indigo-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-mute);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.gf-modpack-card-copy-chip:hover {
+  color: var(--ink);
+  border-color: var(--accent, var(--ok));
+  background: var(--blue-hover);
+}
+.gf-modpack-card-copy-chip:focus-visible {
+  outline: 2px solid var(--accent, var(--ok));
+  outline-offset: 1px;
+}
+
+/* Re-share nudge — a dismissible pill that appears on a shared card when the
+   pack was published under an older share format (e.g. before source-link
+   backfill). The CTA opens the publish modal in re-share mode; the × stores a
+   per-pack dismissal. Styled like the drift indicator (amber, low-key) so it
+   reads as a suggestion, not an error. */
+.gf-modpack-card-reshare-nudge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.gf-modpack-card-reshare-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  padding: 2px 8px;
+  border: 1px solid var(--warn);
+  border-radius: 999px 0 0 999px;
+  background: transparent;
+  color: var(--warn);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.gf-modpack-card-reshare-cta:hover {
+  background: color-mix(in oklch, var(--warn) 16%, transparent);
+}
+.gf-modpack-card-reshare-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 22px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1;
+  border: 1px solid var(--warn);
+  border-inline-start: none;
+  border-radius: 0 999px 999px 0;
+  background: transparent;
+  color: var(--warn);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.gf-modpack-card-reshare-dismiss:hover {
+  background: color-mix(in oklch, var(--warn) 16%, transparent);
+}
+.gf-modpack-card-reshare-cta:focus-visible,
+.gf-modpack-card-reshare-dismiss:focus-visible {
+  outline: 2px solid var(--accent, var(--ok));
+  outline-offset: 1px;
+}
+
+/* 1.7.0 T16 — modpack detail (inline drilldown) */
+.gf-modpack-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gf-modpack-detail-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--indigo-line);
+}
+.gf-modpack-detail-back {
+  flex: 0 0 auto;
+}
+.gf-modpack-detail-title-row {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.gf-modpack-detail-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gf-modpack-detail-head-actions {
+  display: inline-flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+/* Status sub-line — sits just below the header divider with a little breathing
+   room, then leaves a clear break before the "In this modpack" section below. */
+.gf-modpack-detail-status {
+  margin-top: -4px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-mute);
+}
+.gf-modpack-detail-inactive-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: -2px;
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: var(--surface-raised, rgba(255,255,255,.04));
+  border: 1px solid var(--border-mute, rgba(255,255,255,.08));
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+.gf-modpack-detail-running {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ok);
+  font-weight: 600;
+}
+.gf-modpack-detail-running::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 6px var(--ok);
+}
+/* Section title + count badge cluster (left of the updates pill). */
+.gf-modpack-detail-section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.gf-modpack-detail-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 10px;
+  background: var(--gf-tint);
+  color: var(--gf);
+  font-size: 12px;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+/* Bug 5: "(N missing)" note next to the manifest count when some manifest
+   entries have no mod on disk, so the header reconciles with the scan.
+   FB-D: hovering/focusing it reveals a tooltip listing the missing mods. */
+.gf-modpack-detail-missing {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: help;
+  flex: 0 0 auto;
+}
+.gf-modpack-detail-count-missing {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--warn);
+  white-space: nowrap;
+}
+.gf-modpack-detail-missing-tip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  min-width: 160px;
+  max-width: 300px;
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  /* Theme tokens (no raw oklch literals) so it adapts with the theme. */
+  background: var(--indigo-elev);
+  border: 1px solid var(--indigo-line);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  font-size: 11.5px;
+  color: var(--ink);
+}
+.gf-modpack-detail-missing:hover .gf-modpack-detail-missing-tip,
+.gf-modpack-detail-missing:focus-within .gf-modpack-detail-missing-tip {
+  display: flex;
+}
+.gf-modpack-detail-missing-tip-head {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ink-dim);
+  margin-bottom: 2px;
+}
+.gf-modpack-detail-missing-tip-item {
+  font-family: ui-monospace, monospace;
+  word-break: break-all;
+}
+.gf-modpack-detail-search {
+  display: flex;
+}
+/* Collapsible "Add from your library" header — a full-width clickable
+   row that clearly reads as expandable (chevron + Show/Hide hint). */
+.gf-modpack-detail-library-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--indigo-elev);
+  border: 1px solid var(--indigo-line);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink);
+  text-align: start;
+  transition: background 0.15s, border-color 0.15s;
+}
+.gf-modpack-detail-library-toggle:hover {
+  background: var(--indigo-line);
+  border-color: var(--gf-line);
+}
+.gf-modpack-detail-library-chevron {
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+  transform: rotate(-90deg);
+  color: var(--ink-mute);
+}
+.gf-modpack-detail-library-chevron.is-open {
+  transform: rotate(0deg);
+}
+.gf-modpack-detail-library-hint {
+  margin-inline-start: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gf);
+}
+.gf-modpack-detail-search .gf-input {
+  width: 100%;
+}
+
+/* Two-section body: "In this modpack" + "Add from your library". */
+.gf-modpack-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gf-modpack-detail-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.gf-modpack-detail-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+.gf-modpack-detail-section-note {
+  font-size: 12px;
+  color: var(--ink-dim);
+  margin: 0;
+  line-height: 1.45;
+}
+.gf-modpack-detail-sort-setting {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  margin: 2px 0 10px;
+  max-width: 720px;
+}
+.gf-modpack-detail-sort-link {
+  padding-inline: 0;
+  color: var(--gf);
+}
+.gf-modpack-detail-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gf-modpack-detail-empty {
+  font-size: 12.5px;
+  color: var(--ink-mute);
+  margin: 0;
+  padding: 6px 2px;
+}
+
+/* Inline mod row — Card-ish but tightened to the Library density.
+   Name/version/source-badges on the left, a low-key action on the
+   right. No drag handle, no checkbox: reordering lives in the Load
+   Order modal and membership is the Add/Remove button. */
+.gf-modpack-mod-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+}
+.gf-modpack-mod-row-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gf-modpack-mod-row-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gf-modpack-mod-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--ink-mute);
+}
+.gf-modpack-mod-row-add {
+  flex: 0 0 auto;
+}
+
+/* Shared AdvancedSection — disclosure for power-user actions. */
+.gf-advanced {
+  border-top: 1px solid var(--indigo-line);
+  margin-top: 12px;
+}
+.gf-advanced-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 14px;
+  background: none;
+  border: none;
+  color: var(--ink-mute);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: start;
+}
+.gf-advanced-header:hover,
+.gf-advanced-header:focus-visible {
+  color: var(--ink);
+  outline: none;
+}
+.gf-advanced-caret {
+  transition: transform 0.15s;
+}
+.gf-advanced-caret.open {
+  transform: rotate(90deg);
+}
+.gf-advanced-body {
+  padding: 0 14px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Generic chip-style audit summary indicators */
+.gf-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  letter-spacing: 0.02em;
+}
+
+/* Inline load-order rank inside LibraryTable rows. */
+.gf-load-order-rank-inline {
+  font-variant-numeric: tabular-nums;
+  color: var(--ok);
+  font-weight: 600;
+}
+/* 4.1 — green left border reflects ACTIVE-in-game state, not membership.
+   Off (no accent) when the mod is stored. */
+.gf-profile-library-row.is-active {
+  border-inline-start: 3px solid var(--ok);
+}
+.gf-profile-library-row.drag-over {
+  background: var(--blue-drag);
+  border-color: var(--gf-line);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--gf) 34%, transparent) inset;
+  transform: translateY(-2px);
+}
+.gf-profile-library-row.dragging {
+  opacity: 0.72;
+  transform: scale(0.992);
+}
+
+.gf-profile-library-launch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(680px, 100%);
+  min-height: 74px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in oklch, var(--ok) 50%, transparent);
+  border-inline-start: 4px solid var(--ok);
+  border-radius: 8px;
+  background: var(--blue-panel);
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
+}
+.gf-profile-library-launch:hover {
+  border-color: var(--ok);
+  background: var(--blue-hover2);
+  transform: translateY(-1px);
+}
+.gf-profile-library-launch:focus-visible {
+  outline: 2px solid var(--ok);
+  outline-offset: 2px;
+}
+.gf-profile-library-launch-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: color-mix(in oklch, var(--ok) 16%, transparent);
+  color: var(--ok);
+}
+.gf-profile-library-launch-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+.gf-profile-library-launch-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.gf-profile-library-launch-desc {
+  color: var(--ink-mute);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.gf-profile-library-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* Paradox-style density: tighter vertical rhythm than the default
+     Card p-5 (20px). Overrides the utility padding so a long mod list
+     scans as a compact list, not a stack of fat cards. */
+  padding: 11px 14px;
+  /* Smooth the clickable-row hover + active-border changes. */
+  transition: background 0.13s ease, border-color 0.13s ease, box-shadow 0.13s ease, opacity 0.13s ease, transform 0.13s ease;
+  will-change: transform;
+}
+/* 4.4 — the whole row is a click target that opens Edit sources. */
+.gf-profile-library-row.is-clickable { cursor: pointer; }
+.gf-profile-library-row.is-clickable:hover { background: var(--indigo-hover2); }
+.gf-profile-library-row.is-clickable:focus-visible {
+  outline: 2px solid var(--gf);
+  outline-offset: -2px;
+}
+.gf-profile-library-main {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.gf-profile-library-row-actions {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+/* 4.1 — leftmost active/stored status cell: the switch over a tiny
+   caption that flips between "Active in game" / "Stored". */
+.gf-row-status {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 58px;
+}
+.gf-row-status-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+  text-align: center;
+  line-height: 1.15;
+}
+.gf-row-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--indigo-elev);
+  border: 1px solid var(--indigo-line);
+  color: var(--ink-dim);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+.gf-row-thumb::before { content: attr(data-initial); }
+.gf-row-thumb[data-loaded]::before { content: none; }
+.gf-row-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* identity column grows to fill the space between the status cell and
+   the right-hand action cluster. */
+.gf-profile-library-identity {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.gf-profile-library-titlerow {
+  display: flex;
+  align-items: center;
+  /* Tags + source badges + audit pills cluster to the RIGHT of the name.
+     The whole row wraps when there's a lot, rather than overflowing. */
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+/* Title shrinks (and ellipsizes) so the tag/badge cluster stays beside it. */
+.gf-profile-library-titlerow .gf-profile-library-title {
+  flex: 0 1 auto;
+  min-width: 2.5em;
+}
+.gf-profile-library-rawname {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--ink-dim);
+  flex: 0 0 auto;
+}
+/* The cluster of tags + source badges + audit pills, right of the name. */
+.gf-row-tagcluster {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.gf-row-tag {
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-mute);
+  background: var(--indigo-chip2);
+  border: 1px solid var(--indigo-line);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.gf-tag-quick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--ink-dim);
+  background: transparent;
+  border: 1px dashed var(--indigo-line2);
+  border-radius: 4px;
+  padding: 1px 5px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.gf-profile-library-row:hover .gf-tag-quick-btn,
+.gf-profile-library-row:focus-within .gf-tag-quick-btn,
+.gf-tag-quick-btn[aria-expanded="true"],
+.gf-tag-quick-btn:focus-visible {
+  opacity: 1;
+}
+.gf-tag-quick-btn:hover { color: var(--ink); border-color: var(--indigo-line3); }
+.gf-tag-pop {
+  inset-inline-end: auto;
+  inset-inline-start: 0;
+  width: 280px;
+  padding: 8px;
+  cursor: default;
+}
+.gf-tag-quick { position: relative; display: inline-block; }
+.gf-tag-editor { position: relative; }
+.gf-kebab-top .gf-tag-editor {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.gf-kebab-top .gf-tag-suggest { margin: 0 0 4px; }
+.gf-src-edit-field .gf-tag-suggest {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  margin: 0 0 4px;
+  z-index: 20;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+}
+.gf-tag-editor-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  background: var(--indigo-deep);
+  border: 1px solid var(--indigo-line);
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+.gf-tag-editor-field:focus-within { border-color: var(--indigo-line3); }
+.gf-tag-editor-field input {
+  flex: 1 1 80px;
+  min-width: 80px;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-size: 11.5px;
+  color: var(--ink);
+  padding: 3px 0;
+}
+.gf-tag-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--indigo-chip2);
+  border: 1px solid var(--indigo-line);
+  border-radius: 4px;
+  padding: 1px 3px 1px 6px;
+}
+.gf-tag-token button {
+  display: inline-flex;
+  background: transparent;
+  border: 0;
+  color: var(--ink-dim);
+  cursor: pointer;
+  padding: 1px;
+  border-radius: 3px;
+}
+.gf-tag-token button:hover { color: var(--ink); background: var(--indigo-hover2); }
+.gf-tag-suggest {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 3px 0;
+  max-height: 200px;
+  overflow-y: auto;
+  background: var(--indigo-elev);
+  border: 1px solid var(--indigo-line);
+  border-radius: 6px;
+}
+.gf-tag-suggest li {
+  font-size: 11.5px;
+  color: var(--ink);
+  padding: 5px 9px;
+  cursor: pointer;
+}
+.gf-tag-suggest li.is-active,
+.gf-tag-suggest li:hover { background: var(--indigo-hover2); }
+/* 4.5 — on-disk folder name with a glyph so it reads distinctly from
+   the version string. */
+.gf-meta-folder {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+/* "In N modpacks" count — same muted meta treatment as the folder glyph. */
+.gf-meta-modpacks {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+/* 4.6 — static In-pack / Not-in-pack indicator (read-only status). */
+.gf-row-inpack {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  color: var(--ink-dim);
+  background: var(--indigo-chip);
+  border: 1px solid var(--indigo-line);
+  white-space: nowrap;
+}
+.gf-row-inpack.is-in {
+  color: var(--ok);
+  background: color-mix(in oklch, var(--ok) 12%, transparent);
+  border-color: color-mix(in oklch, var(--ok) 35%, transparent);
+}
+/* Visible delete button — sits just left of the kebab. Reads as a quiet
+   icon button until hover, which turns it danger-red. */
+.gf-row-delete {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--indigo-line);
+  background: transparent;
+  color: var(--ink-mute);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.gf-row-delete:hover:not(:disabled) {
+  color: var(--danger);
+  border-color: color-mix(in oklch, var(--danger) 50%, transparent);
+  background: color-mix(in oklch, var(--danger) 12%, transparent);
+}
+.gf-row-delete:disabled { opacity: 0.4; cursor: not-allowed; }
+/* Modpack view: the visible row action is "Remove from pack" (membership,
+   not disk-delete). A labeled button, quiet until hover. */
+.gf-row-remove {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--indigo-line);
+  background: transparent;
+  color: var(--ink-mute);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.gf-row-remove:hover:not(:disabled) {
+  color: var(--danger);
+  border-color: color-mix(in oklch, var(--danger) 50%, transparent);
+  background: color-mix(in oklch, var(--danger) 12%, transparent);
+}
+.gf-row-remove:disabled { opacity: 0.4; cursor: not-allowed; }
+.gf-profile-library-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gf-profile-library-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 7px;
+  row-gap: 4px;
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: var(--ink-mute);
+  line-height: 1.35;
+}
+.gf-profile-library-meta span {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gf-version-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 300px;
+  min-width: 0;
+  color: var(--ink-mute);
+  line-height: 1;
+}
+.gf-version-select > span {
+  flex: 0 0 auto;
+}
+.gf-version-select .gf-select-wrap {
+  flex: 0 1 auto;
+  width: max-content;
+  min-width: 0;
+  max-width: 230px;
+}
+.gf-version-select .gf-select {
+  width: max-content;
+  max-width: 100%;
+  height: 24px;
+  min-width: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 0 7px 0 8px;
+}
+.gf-version-select .gf-select-value {
+  flex: 0 1 auto;
+}
+.gf-version-select .gf-select-value .gf-version-option-label {
+  width: auto;
+}
+.gf-version-select .gf-select-value .gf-version-option-main {
+  flex: 0 0 auto;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+.gf-version-select .gf-select-value .gf-version-option-source {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.gf-version-option-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+.gf-version-option-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 13px;
+  height: 13px;
+}
+.gf-version-option-status.is-active {
+  color: var(--green-edge);
+}
+.gf-version-option-status.is-stored {
+  color: var(--ink-mute);
+}
+.gf-version-option-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gf-version-option-source,
+.gf-version-manager-source {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  padding: 2px 5px;
+  border: 1px solid var(--indigo-line);
+  border-radius: 999px;
+  color: var(--ink-mute);
+  background: color-mix(in oklab, var(--indigo-panel) 74%, var(--gf-tint));
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+.gf-profile-library-meta .gf-version-option-source,
+.gf-version-manager .gf-version-manager-source {
+  width: max-content;
+  max-width: none;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+.gf-version-select .gf-select-panel {
+  width: max-content;
+  min-width: 100%;
+  max-width: min(420px, calc(100vw - 32px));
+  overflow-x: hidden;
+}
+.gf-version-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 320px;
+}
+.gf-profile-library-meta .gf-version-select .gf-select-value .gf-version-option-source {
+  min-width: 0;
+  max-width: 132px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gf-version-manage {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  flex: 0 0 auto;
+}
+.gf-version-manage.is-guided {
+  color: var(--ember-bright);
+  border-color: var(--ember-bright);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ember-bright) 28%, transparent);
+  animation: gf-version-guidance-pulse 1.1s ease-in-out infinite alternate;
+}
+@keyframes gf-version-guidance-pulse {
+  from { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ember-bright) 18%, transparent); }
+  to { box-shadow: 0 0 0 4px color-mix(in srgb, var(--ember-bright) 34%, transparent); }
+}
+.gf-version-manager {
+  width: min(560px, calc(100vw - 32px));
+}
+.gf-version-manager-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.gf-version-manager-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--indigo-line);
+}
+.gf-version-manager-item:last-child { border-bottom: 0; }
+.gf-version-manager-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+}
+.gf-version-manager-version {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.gf-version-manager-state {
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+.gf-version-manager-reason {
+  font-size: 11.5px;
+  color: var(--ink-dim);
+}
+.gf-version-manager-remove {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.gf-version-manager-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.gf-version-manager-keep {
+  white-space: nowrap;
+}
+.gf-version-manager-remove:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.gf-version-manager-keep:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.gf-version-cleanup {
+  width: min(860px, calc(100vw - 32px));
+  max-height: min(820px, calc(100vh - 32px));
+}
+.gf-version-cleanup-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 180px;
+  overflow: hidden;
+}
+.gf-version-cleanup-summary,
+.gf-version-cleanup-toolbar,
+.gf-version-cleanup-foot,
+.gf-version-cleanup-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gf-version-cleanup-summary {
+  flex-wrap: wrap;
+  color: var(--ink-mute);
+  font-size: 12px;
+}
+.gf-version-cleanup-summary span {
+  padding: 4px 8px;
+  border: 1px solid var(--indigo-line);
+  border-radius: 999px;
+  background: var(--indigo-panel-2);
+}
+.gf-version-cleanup-toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.gf-version-cleanup-search {
+  display: flex;
+  flex: 1 1 280px;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--indigo-line);
+  border-radius: 7px;
+  background: var(--indigo-side);
+  color: var(--ink-mute);
+}
+.gf-version-cleanup-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+.gf-version-cleanup-advanced {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-mute);
+  font-size: 12px;
+  cursor: pointer;
+}
+.gf-version-cleanup-help {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink-dim);
+  cursor: help;
+}
+.gf-version-cleanup-help:hover {
+  color: var(--ink);
+}
+.gf-version-cleanup-source-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in oklab, var(--indigo-line) 75%, transparent);
+  border-radius: 7px;
+  color: var(--ink-mute);
+  background: color-mix(in oklab, var(--indigo-panel-2) 82%, transparent);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+.gf-version-cleanup-source-note svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--gf-text);
+}
+.gf-version-cleanup-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: min(500px, calc(100vh - 330px));
+  overflow-y: auto;
+  border: 1px solid var(--indigo-line);
+  border-radius: 9px;
+  background: var(--indigo-side);
+}
+.gf-version-cleanup-family + .gf-version-cleanup-family {
+  border-top: 1px solid var(--indigo-line);
+}
+.gf-version-cleanup-family > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  cursor: pointer;
+  list-style-position: inside;
+}
+.gf-version-cleanup-family > summary strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gf-version-cleanup-family > summary span {
+  flex: 0 0 auto;
+  color: var(--ink-dim);
+  font-size: 11px;
+}
+.gf-version-cleanup-candidates {
+  border-top: 1px solid var(--indigo-line);
+}
+.gf-version-cleanup-candidate {
+  display: grid;
+  grid-template-columns: minmax(170px, auto) minmax(90px, auto) minmax(90px, auto) minmax(160px, 1fr);
+  gap: 8px 12px;
+  align-items: center;
+  min-width: 0;
+  padding: 10px 12px;
+  color: var(--ink-mute);
+  font-size: 12px;
+}
+.gf-version-cleanup-candidate + .gf-version-cleanup-candidate {
+  border-top: 1px solid color-mix(in oklab, var(--indigo-line) 70%, transparent);
+}
+.gf-version-cleanup-candidate.is-selected {
+  background: var(--gf-tint);
+}
+.gf-version-cleanup-candidate.is-protected {
+  background: color-mix(in oklab, var(--warn) 7%, transparent);
+}
+.gf-version-cleanup-keep-one {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 260px) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--indigo-line);
+  background: color-mix(in oklab, var(--aqua) 5%, transparent);
+}
+.gf-version-cleanup-keep-one-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--ink-mute);
+  font-size: 11.5px;
+}
+.gf-version-cleanup-keep-one-copy strong {
+  color: var(--ink);
+  font-size: 12px;
+}
+.gf-version-cleanup-keep-one .gf-select-wrap {
+  min-width: 0;
+}
+.gf-version-cleanup-keep-one .gf-select {
+  width: 100%;
+  min-width: 0;
+}
+.gf-version-cleanup-choice {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.gf-version-cleanup-version {
+  color: var(--ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.gf-version-cleanup-protected {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border: 1px solid color-mix(in oklab, var(--warn) 42%, transparent);
+  border-radius: 999px;
+  color: var(--amber-ink);
+  background: color-mix(in oklab, var(--warn) 11%, transparent);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: help;
+}
+.gf-version-cleanup-retained {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border: 1px solid color-mix(in oklab, var(--ok) 42%, transparent);
+  border-radius: 999px;
+  color: var(--ok);
+  background: color-mix(in oklab, var(--ok) 11%, transparent);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.gf-version-cleanup-provider,
+.gf-version-cleanup-state {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gf-version-cleanup-reason {
+  min-width: 0;
+  color: var(--ink-dim);
+  overflow-wrap: anywhere;
+}
+.gf-version-cleanup-replacement {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: minmax(120px, auto) minmax(180px, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.gf-version-cleanup-replacement > span {
+  color: var(--gf-text);
+  font-weight: 700;
+}
+.gf-version-cleanup-empty,
+.gf-version-cleanup-error,
+.gf-version-cleanup-warning,
+.gf-version-cleanup-results {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px;
+  border: 1px solid var(--indigo-line);
+  border-radius: 9px;
+  color: var(--ink-mute);
+  background: var(--indigo-panel-2);
+}
+.gf-version-cleanup-empty,
+.gf-version-cleanup-results {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.gf-version-cleanup-error,
+.gf-version-cleanup-warning,
+.gf-version-cleanup-result-error {
+  color: var(--danger-text);
+}
+.gf-version-cleanup-error span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gf-version-cleanup-foot {
+  justify-content: space-between;
+  color: var(--ink-mute);
+  font-size: 12px;
+}
+.gf-version-removal-wizard {
+  width: min(680px, calc(100vw - 32px));
+}
+.gf-version-removal-impact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.gf-version-removal-impact span {
+  border: 1px solid var(--indigo-line);
+  border-radius: 999px;
+  color: var(--ink-mute);
+  font-size: 12px;
+  padding: 4px 8px;
+}
+.gf-version-removal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+.gf-version-removal-section-title {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+.gf-version-removal-pack-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gf-version-removal-pack-list li {
+  background: var(--color-surface-hover);
+  border: 1px solid var(--indigo-line);
+  border-radius: 6px;
+  color: var(--ink-mute);
+  font-size: 12px;
+  padding: 5px 8px;
+}
+.gf-version-removal-warning {
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, var(--indigo-line));
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin-top: 12px;
+  padding: 10px;
+}
+.gf-version-removal-mode-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin-top: 14px;
+}
+.gf-version-removal-mode {
+  background: var(--color-surface);
+  border: 1px solid var(--indigo-line);
+  border-radius: 8px;
+  color: var(--ink-mute);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 86px;
+  padding: 12px;
+  text-align: left;
+}
+.gf-version-removal-mode strong {
+  color: var(--ink);
+  font-size: 13px;
+}
+.gf-version-removal-mode span {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.gf-version-removal-mode.is-selected {
+  border-color: var(--gf);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--gf) 35%, transparent);
+}
+.gf-version-removal-field {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(160px, 1fr) minmax(220px, 1.2fr);
+}
+.gf-version-removal-field > span {
+  color: var(--ink-mute);
+  font-size: 12px;
+}
+@media (max-width: 640px) {
+  .gf-version-manager-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .gf-version-manager-actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  .gf-version-cleanup-keep-one {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gf-version-removal-field {
+    grid-template-columns: 1fr;
+  }
+}
+.gf-profile-library-muted { font-size: 12px; color: var(--ink-dim); }
+.gf-profile-library {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gf-profile-library-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+/* FB2-A: dedicated second row under the toolbar for the pack's bulk actions
+   (Open mods folder / Enable all / Disable all), so they never crowd the
+   search + Add mods / Edit / Load order row or get clipped. */
+.gf-profile-library-bulk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 6px;
+}
+.gf-profile-library-search {
+  flex: 1 1 280px;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--indigo-line);
+  border-radius: 7px;
+  background: var(--indigo-panel);
+  color: var(--ink-mute);
+}
+.gf-profile-library-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12.5px;
+}
+.gf-profile-library-sort { flex: 0 0 auto; }
+/* ── View density toggle (comfortable / compact) ─────────────────── */
+.gf-view-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  border: 1px solid var(--indigo-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.gf-view-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 9px;
+  background: transparent;
+  color: var(--ink-dim);
+  border: 0;
+  cursor: pointer;
+  transition: background 0.13s ease, color 0.13s ease;
+}
+.gf-view-toggle-btn:hover { color: var(--ink); }
+.gf-view-toggle-btn.is-active {
+  background: var(--indigo-panel);
+  color: var(--ink);
+}
+/* Compact density: drop the per-row description + tighten the vertical rhythm
+   so more mods fit on screen. The title row + version/folder/modpack meta
+   stay. */
+.gf-profile-library.is-compact .gf-profile-library-row {
+  /* Compact still needs room for the 2-line "Active in game" status caption and
+     for an open source editor — denser than Comfortable, but not so tight the
+     status reads as cramped. */
+  gap: 10px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+.gf-profile-library.is-compact .gf-modrow-meta {
+  display: none;
+}
+.gf-profile-library.is-compact .gf-row-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+/* ── Bundle row: member-name list ─────────────────────────────────── */
+/* Listed beneath the bundle title in comfortable density.
+   Uses CSS columns so names wrap into side columns when space is tight
+   rather than growing into a single tall list. */
+.gf-bundle-members {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 2 220px;
+  column-gap: 16px;
+  margin-top: 4px;
+}
+.gf-bundle-member-name {
+  font-size: 11.5px;
+  color: var(--ink-mute);
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  break-inside: avoid;
+}
+/* Compact: member-name list is hidden (title + meta only) */
+.gf-profile-library.is-compact .gf-bundle-members {
+  display: none;
+}
+
+.gf-profile-library-toolbar-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+.gf-profile-library-help {
+  border: 1px solid var(--indigo-line);
+  border-radius: 7px;
+  background: color-mix(in oklch, var(--scrim-panel) 70%, transparent);
+  color: var(--ink-mute);
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 8px 10px;
+}
+.gf-profile-library-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 0 2px;
+  color: var(--ink-mute);
+  font-size: 12px;
+}
+.gf-load-order-modal {
+  width: min(760px, calc(100vw - 28px));
+  max-height: min(860px, calc(100vh - 24px));
+  overflow: hidden;
+}
+/* The body is the flex container; only the list inside scrolls — so the
+   modal shows a single scrollbar instead of one on the body AND one on
+   the list. */
+.gf-load-order-modal .gf-modal-body {
+  min-height: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--indigo-panel);
+}
+.gf-load-order-note {
+  flex: 0 0 auto;
+  border: 1px solid var(--indigo-line);
+  background: color-mix(in oklch, var(--scrim-panel) 72%, transparent);
+  border-radius: 7px;
+  padding: 9px 11px;
+  margin-bottom: 12px;
+  color: var(--ink-mute);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.gf-load-order-search {
+  flex: 0 0 auto;
+  margin-bottom: 12px;
+}
+.gf-load-order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  /* Single scroll region — grows to fill the body, capped by the modal
+     height. No fixed max-height (which produced the second scrollbar). */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid var(--indigo-line);
+  border-radius: 8px;
+  background: var(--indigo-deep);
+}
+.gf-load-order-row {
+  display: grid;
+  grid-template-columns: 20px 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 11px 13px;
+  border: 1px solid var(--indigo-line);
+  border-radius: 7px;
+  background: var(--indigo-side);
+  transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease, transform 0.14s ease;
+  will-change: transform;
+}
+/* Search highlight — the matched row gets a gold ring; the list is never
+   filtered so the row stays in its real position. */
+.gf-load-order-row.match {
+  border-color: var(--gf);
+  box-shadow: 0 0 0 1px var(--gf) inset;
+}
+.gf-load-order-row.drag-over {
+  border-color: var(--gf-line);
+  background: var(--indigo-elev);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--gf) 32%, transparent) inset;
+  transform: translateY(-2px);
+}
+.gf-load-order-row.dragging {
+  opacity: 0.68;
+  border-color: var(--gf-line);
+  transform: scale(0.99);
+}
+.gf-load-order-drag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-dim);
+  cursor: grab;
+  /* Pointer-drag handle: block touch-scroll + text selection so the
+     drag gesture is clean. */
+  touch-action: none;
+  user-select: none;
+}
+.gf-load-order-drag:active { cursor: grabbing; }
+.gf-load-order-rank {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--gf-tint);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.gf-load-order-main { min-width: 0; }
+.gf-load-order-name {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gf-load-order-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+  color: var(--ink-mute);
+  font-size: 11.5px;
+}
+.gf-load-order-actions {
+  display: inline-flex;
+  gap: 4px;
+}
+@media (max-width: 760px) {
+  .gf-profile-library-launch { align-items: flex-start; }
+  /* Stack the row (status / identity / actions) so nothing is squeezed
+     to one word per line on a narrow window. */
+  .gf-profile-library-main { align-items: stretch; flex-direction: column; gap: 8px; }
+  .gf-row-status { flex-direction: row; width: auto; gap: 8px; }
+  .gf-row-thumb { display: none; }
+  .gf-profile-library-row-actions { flex-wrap: wrap; }
+  .gf-profile-library-toolbar { align-items: stretch; flex-direction: column; }
+  .gf-profile-library-toolbar-actions { align-items: flex-start; flex-wrap: wrap; justify-content: flex-start; }
+  .gf-profile-library-sort { align-self: flex-start; }
+}
+/* ── Top bar ─────────────────────────────────────────────────────── */
+.gf-top {
+  display: flex; align-items: center;
+  /* Chip on the left, status + launch controls clustered on the right
+     (the chip's auto right-margin eats the free space). They wrap onto
+     their own rows rather than overflowing on a narrow window. */
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 22px;
+  background: var(--indigo-top);
+  border-bottom: 1px solid var(--indigo-line);
+  flex-shrink: 0;
+  /* Query container so the launch controls reflow against the topbar's
+     own width rather than the viewport (the sidebar eats ~230px, so a
+     viewport breakpoint would fire at the wrong time). */
+  container-type: inline-size;
+  container-name: topbar;
+}
+/* Push everything after the nav to the right edge, so the top nav anchors
+   the start of the bar and the profile chip + status + launch cluster
+   right-align together. */
+.gf-top.has-topnav .gf-topnav { margin-inline-end: auto; }
+.gf-top:not(.has-topnav) .gf-top-chip { margin-inline-end: auto; }
+/* Launch controls grouped (help + vanilla + modded launch) so they wrap as
+   one unit; flex-end keeps them right-aligned when they take a full row. */
+.gf-top-launch { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+/* Narrow topbar: drop the launch controls to their own full-width row,
+   which leaves the STS2 status sitting directly above the launch button.
+   flex-basis:100% resolves against .gf-top's definite width, so there's no
+   shrink-wrap ambiguity. Tune this breakpoint if the split should kick in
+   at a different topbar width. */
+@container topbar (max-width: 960px) {
+  .gf-top-launch { flex-basis: 100%; }
+}
+.gf-prof {
+  display: flex; align-items: center; gap: 10px;
+  padding: 5px 11px 5px 6px;
+  border-radius: 7px;
+  background: var(--indigo-elev);
+  border: 1px solid var(--indigo-line);
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink);
+}
+.gf-prof:hover { background: var(--indigo-line); }
+.gf-prof-avatar {
+  width: 24px; height: 24px;
+  border-radius: 5px;
+  background: var(--gf); color: var(--gf-ink);
+  display: grid; place-items: center;
+  font-size: 10px; font-weight: 800;
+  flex-shrink: 0;
+}
+.gf-prof-text { display: flex; flex-direction: column; line-height: 1.15; align-items: flex-start; }
+.gf-prof-eyebrow {
+  font-size: 9px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  opacity: 0.55;
+}
+.gf-prof-name { font-size: 12.5px; font-weight: 600; }
+.gf-prof-meta { font-size: 11.5px; opacity: 0.6; margin-inline-start: 6px; }
+/* STS2 detection status pill in the topbar. .is-ok = detected (green
+   dot + green text, subtle tint); .is-warn = not found (amber + warning
+   triangle, drawn to catch the eye so the user opens Settings and sets
+   the game folder). Clicking either state routes to Settings. */
+.gf-game-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px; font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--indigo-line);
+  background: transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.gf-game-status-label { white-space: nowrap; }
+.gf-game-status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.gf-game-status.is-ok {
+  color: var(--ok);
+  border-color: color-mix(in oklch, var(--ok) 35%, transparent);
+  background: color-mix(in oklch, var(--ok) 10%, transparent);
+}
+.gf-game-status.is-ok .gf-game-status-dot {
+  background: var(--ok);
+  box-shadow: 0 0 6px var(--ok);
+}
+.gf-game-status.is-ok:hover { background: color-mix(in oklch, var(--ok) 18%, transparent); }
+.gf-game-status.is-warn {
+  color: var(--warn);
+  border-color: color-mix(in oklch, var(--warn) 40%, transparent);
+  background: color-mix(in oklch, var(--warn) 12%, transparent);
+}
+.gf-game-status.is-warn:hover { background: color-mix(in oklch, var(--warn) 20%, transparent); }
+
+/* ── Buttons (gold flat = primary, slate = secondary, ghost = tertiary) ── */
+.gf-btn {
+  background: var(--gf);
+  color: var(--gf-ink);
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  box-shadow: 0 1px 0 color-mix(in oklch, var(--gf) 55%, transparent) inset, 0 1px 2px var(--scrim);
+}
+.gf-btn:hover:not(:disabled) {
+  background: var(--gf-hov);
+  filter: brightness(1.06);
+  box-shadow: 0 1px 0 var(--gf-shadow-hi) inset, 0 4px 12px color-mix(in oklch, var(--gf-glow) 35%, transparent);
+  transform: translateY(-1px);
+}
+.gf-btn:active:not(:disabled) {
+  transform: translateY(0);
+  filter: brightness(0.97);
+  box-shadow: 0 1px 0 color-mix(in oklch, var(--gf) 55%, transparent) inset, 0 1px 2px var(--scrim);
+}
+.gf-btn:focus-visible {
+  outline: 2px solid var(--gf);
+  outline-offset: 2px;
+}
+.gf-btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+
+/* Launch button profile-name truncation. The label can include a long
+   profile name; cap it so the topbar never overflows on narrow widths. */
+.gf-launch-label {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-width: 0;
+}
+.gf-launch-prof {
+  display: inline-block;
+  max-width: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+  font-weight: 700;
+}
+.gf-btn-sm { padding: 7px 13px; font-size: 12.5px; gap: 6px; border-radius: 5px; }
+.gf-btn-lg { padding: 12px 22px; font-size: 14px; }
+
+.gf-btn-2 {
+  background: var(--indigo-elev);
+  color: var(--ink);
+  border: 1px solid var(--indigo-line);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.gf-btn-2:hover:not(:disabled) { background: var(--indigo-line); }
+.gf-btn-2:disabled { opacity: 0.4; cursor: not-allowed; }
+.gf-btn-2-sm { padding: 6px 11px; font-size: 12px; gap: 6px; }
+
+.gf-btn-3 {
+  background: transparent;
+  color: var(--ink-mute);
+  border: 1px solid var(--indigo-line);
+  border-radius: 6px;
+  padding: 7px 11px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+.gf-btn-3:hover:not(:disabled) { background: var(--indigo-elev); color: var(--ink); }
+.gf-btn-3:disabled { opacity: 0.4; cursor: not-allowed; }
+.gf-btn-icon { padding: 7px; width: 30px; justify-content: center; }
+
+.gf-btn-danger { color: var(--danger-bright); border-color: color-mix(in oklch, var(--danger-edge) 40%, transparent); }
+.gf-btn-danger:hover:not(:disabled) { background: color-mix(in oklch, var(--danger-edge) 15%, transparent); color: var(--danger-ink-3); }
+
+/* Accent (gold) outline — the library's "Auto-detect sources" shortcut. Same
+   shape as .gf-btn-3 (ghost) with a gold border/text so it draws the eye
+   without the weight of the filled-yellow primary action. Defined after
+   .gf-btn-3 so its border/colour win at equal specificity. */
+.gf-btn-accent { color: var(--gold-2); border-color: color-mix(in oklch, var(--gold-2) 50%, transparent); }
+.gf-btn-accent:hover:not(:disabled) { background: color-mix(in oklch, var(--gold-2) 12%, transparent); color: var(--gold); }
+
+/* ── Card / panel ─────────────────────────────────────────────────── */
+.gf-card {
+  background: var(--indigo-panel);
+  border: 1px solid var(--indigo-line);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.gf-backup {
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.gf-backup:hover {
+  border-color: var(--indigo-line2);
+}
+
+/* Home page footer — sits below the hero so the launcher doesn't feel
+   empty. Pushes itself to the bottom of the flex column and dims the
+   AboutCard a touch so it reads as quiet attribution, not a primary CTA. */
+/* Home secondary surface — readiness line + secondary actions that fill
+   the space between the hero and the footer. */
+.gf-home-secondary {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gf-home-secondary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gf-home-recent {
+  margin-top: 18px;
+}
+.gf-home-recent-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+.gf-home-recent-title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.gf-home-recent-hint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+.gf-home-recent-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.gf-home-recent-item {
+  border: 1px solid var(--indigo-line);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 78px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto;
+  gap: 8px 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.gf-home-recent-item:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: var(--indigo-line2);
+  transform: translateY(-1px);
+}
+.gf-home-recent-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+.gf-home-recent-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.gf-home-recent-name {
+  font-size: 13px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gf-home-recent-meta {
+  font-size: 11.5px;
+  color: var(--ink-mute);
+}
+.gf-home-recent-stats {
+  grid-column: 1 / 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gf-home-recent-stats span {
+  border: 1px solid var(--indigo-line);
+  border-radius: 999px;
+  padding: 3px 7px;
+  font-size: 11px;
+  color: var(--ink-soft);
+  background: rgba(0, 0, 0, 0.12);
+}
+.gf-home-recent-action {
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+  align-self: center;
+  justify-self: end;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--indigo-elev);
+  color: var(--gf);
+}
+.gf-home-footer {
+  margin-top: auto;
+  padding-top: 32px;
+  opacity: 0.92;
+}
+.gf-home-footer .gf-card {
+  background: transparent;
+  border: 1px solid var(--indigo-line);
+}
+
+.gf-body {
+  /* min-height: 100% so the body always fills the visible area of <main>
+     even when its content is short. Without this, gf-body sizes to its
+     content (block default) and margin-top:auto on a child has no room
+     to push down — so the Home footer appeared mid-screen instead of
+     pinned to the bottom. With this, the flex column actually spans
+     the full viewport and the footer's auto-margin works. */
+  min-height: 100%;
+  padding: 24px 32px 28px;
+  display: flex;
+  flex-direction: column;
+}
+.gf-page-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  /* Wrap so a wide action cluster drops below the title instead of
+     squeezing the heading column down to one word per line. */
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  gap: 18px;
+}
+/* The title/description column keeps a sane minimum and grows to fill —
+   without this it has no flex basis and collapses next to the buttons. */
+.gf-page-head > :first-child { flex: 1 1 300px; min-width: 0; }
+.gf-page-title { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; margin: 0; color: var(--ink); }
+.gf-page-sub { font-size: 13px; color: var(--ink-mute); margin-top: 4px; }
+/* Action cluster. min-width:0 (and no flex-shrink:0) lets it shrink below
+   its single-row content width so the inner flex-wrap actually kicks in
+   instead of overflowing the viewport. margin-inline-start:auto keeps the whole
+   cluster right-aligned whether it sits inline with the title OR wraps to
+   its own line below it; flex-end only right-aligns the buttons WITHIN the
+   cluster, not the cluster's position on a wrapped line — which is why a
+   wider button set (e.g. after an audit adds "Update N mods") used to jump
+   to the left. */
+.gf-page-actions { display: flex; gap: 8px; flex-wrap: wrap; min-width: 0; justify-content: flex-end; margin-inline-start: auto; }
+
+/* ── Tabs ─────────────────────────────────────────────────────────── */
+.gf-tabs {
+  display: flex; gap: 2px;
+  padding: 3px;
+  background: var(--indigo-side);
+  border: 1px solid var(--indigo-line);
+  border-radius: 7px;
+  width: fit-content;
+}
+.gf-tab {
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 12.5px; font-weight: 500;
+  color: var(--ink-mute);
+  cursor: pointer;
+  background: transparent; border: none;
+  font-family: inherit;
+  display: inline-flex; align-items: center;
+}
+.gf-tab.active { background: var(--indigo-elev); color: var(--ink); }
+.gf-tab-count {
+  display: inline-block; margin-inline-start: 6px;
+  background: var(--gf); color: var(--gf-ink);
+  font-size: 9.5px; font-weight: 700;
+  border-radius: 8px;
+  padding: 1px 6px;
+  vertical-align: 1px;
+}
+
+.gf-toolbar {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.gf-sort-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-mute);
+  font-size: 12px;
+  font-weight: 500;
+}
+.gf-sort-control select {
+  height: 32px;
+  min-width: 142px;
+  background: var(--indigo-side);
+  border: 1px solid var(--indigo-line);
+  color: var(--ink);
+  font: inherit;
+  border-radius: 6px;
+  padding: 0 28px 0 10px;
+  outline: none;
+  /* Render the native <option> popup dark to match the dropdown. */
+  color-scheme: var(--app-color-scheme);
+}
+.gf-sort-control select:focus { border-color: var(--gf-line); }
+.gf-sort-control select option {
+  background-color: var(--indigo-panel);
+  color: var(--ink);
+}
+
+/* ── Custom dropdown (Select component) ───────────────────────────────
+   Replaces native <select>, which the OS draws and which therefore can't
+   be bordered, themed, or animated. The trigger is a bordered button; the
+   panel is an absolutely-positioned listbox that fades + slides in. */
+.gf-select-wrap { position: relative; display: block; }
+.gf-select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 36px;
+  padding: 0 9px 0 12px;
+  background: var(--indigo-side);
+  border: 1px solid var(--indigo-line);
+  border-radius: 7px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.gf-select:hover:not(:disabled) {
+  border-color: var(--indigo-line2);
+  background: var(--indigo-hover);
+}
+.gf-select:focus-visible,
+.gf-select.is-open {
+  outline: none;
+  border-color: var(--gf-line);
+  box-shadow: 0 0 0 3px var(--gf-tint);
+}
+.gf-select:disabled { opacity: 0.5; cursor: not-allowed; }
+.gf-select-value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gf-select-value.is-placeholder { color: var(--ink-dim); }
+.gf-select-chevron {
+  flex-shrink: 0;
+  color: var(--ink-mute);
+  transition: transform 0.18s ease, color 0.15s ease;
+}
+.gf-select.is-open .gf-select-chevron { transform: rotate(180deg); color: var(--gf-text); }
+
+.gf-select-panel {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 5px);
+  inset-inline-start: 0;
+  min-width: 100%;
+  max-height: 280px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--indigo-panel);
+  border: 1px solid var(--indigo-line);
+  border-radius: 9px;
+  box-shadow: 0 12px 32px -10px var(--scrim-strong), 0 3px 10px -4px var(--scrim);
+  transform-origin: top;
+  animation: gf-select-in 0.15s ease;
+}
+@keyframes gf-select-in {
+  from { opacity: 0; transform: translateY(-5px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.gf-select-option {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+.gf-select-option .gf-version-option-label {
+  width: 100%;
+  min-width: 0;
+  justify-content: space-between;
+}
+.gf-select-option.is-active { background: var(--indigo-nav-hover); }
+.gf-select-option.is-selected { color: var(--gf-text); font-weight: 600; }
+.gf-select-option.is-disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Compact variant for inline toolbar filters (sort / tag selects). */
+.gf-sort-control .gf-select-wrap { display: inline-block; }
+.gf-sort-control .gf-select { height: 32px; min-width: 142px; font-size: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gf-select-panel { animation: none; }
+  .gf-select-chevron { transition: color 0.15s ease; }
+  .gf-version-manage.is-guided { animation: none; }
+}
+
+/* ── Inputs ───────────────────────────────────────────────────────── */
+.gf-input {
+  background: var(--indigo-side);
+  border: 1px solid var(--indigo-line);
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  outline: none;
+}
+.gf-input:focus { border-color: var(--gf-line); }
+.gf-input-hero {
+  flex: 1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  padding: 11px 14px;
+  border-radius: 6px;
+  background: var(--indigo-side);
+  border: 1px solid var(--indigo-line);
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  outline: none;
+}
+.gf-input-hero:focus { border-color: var(--gf-line); }
+
+/* ── Mod row ──────────────────────────────────────────────────────── */
+.gf-mod {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 14px;
+  background: var(--indigo-panel);
+  border: 1px solid var(--indigo-line);
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+.gf-mod-pinned { border-inline-start: 2px solid var(--gf); }
+
+/* Toggle (gold-flat tint when on) */
+.gf-toggle {
+  width: 32px; height: 18px;
+  border-radius: 999px;
+  background: var(--indigo-elev);
+  border: 1px solid var(--indigo-line);
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.gf-toggle::after {
+  content: '';
+  position: absolute;
+  top: 1px; left: 1px;
+  width: 14px; height: 14px;
+  border-radius: 999px;
+  background: var(--ink-mute);
+  transition: transform 0.15s, background 0.15s;
+}
+.gf-toggle.on { background: var(--gf-tint); border-color: var(--gf-line); }
+.gf-toggle.on::after { transform: translateX(14px); background: var(--gf); }
+.gf-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Pills ────────────────────────────────────────────────────────── */
+.gf-pill {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: filter 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+.gf-pill-github { background: var(--indigo-pill); color: var(--ink-mute); }
+.gf-pill-nexus { background: color-mix(in oklch, var(--nexus-base) 18%, transparent); color: var(--nexus-ink); }
+.gf-pill-update { background: var(--gf-tint); color: var(--gf); border: 1px solid var(--gf-line); }
+.gf-pill-update-steam {
+  background: color-mix(in srgb, var(--info) 10%, var(--indigo-chip));
+  border-color: color-mix(in srgb, var(--info) 42%, var(--indigo-line));
+  color: var(--info-ink-2);
+}
+/* The update pill is a button — make it read as clickable. */
+.gf-pill-update { cursor: pointer; }
+.gf-pill-update:hover:not(:disabled) {
+  background: color-mix(in oklch, var(--gf) 30%, transparent);
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+.gf-pill-update:active:not(:disabled) { transform: translateY(0); }
+.gf-pill-update:disabled { opacity: 0.55; cursor: not-allowed; }
+/* Source-badge links (GitHub / Nexus / custom) — clickable, so they lift +
+   brighten on hover and carry a focus ring for keyboard users. */
+.gf-source-link {
+  display: inline-flex;
+  border-radius: 4px;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.gf-source-link:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.14);
+}
+.gf-source-link:focus-visible {
+  outline: 2px solid var(--gf);
+  outline-offset: 2px;
+}
+.gf-source-link .gf-pill { cursor: pointer; }
+/* "Active" means active-in-game everywhere — render it in the --ok green
+   (matching the modpack-detail ACTIVE badge), not the gold update tint. */
+.gf-pill-active { background: color-mix(in oklch, var(--ok) 18%, transparent); color: var(--ok); border: 1px solid color-mix(in oklch, var(--ok) 30%, transparent); }
+.gf-pill-ok { background: color-mix(in oklch, var(--ok) 18%, transparent); color: var(--ok); }
+.gf-pill-warn { background: color-mix(in oklch, var(--amber-glow) 18%, transparent); color: var(--warn-pill-ink); border: 1px solid color-mix(in oklch, var(--amber-glow) 28%, transparent); }
+.gf-pill-beta { background: color-mix(in oklch, var(--gold-pill-glow) 16%, transparent); color: var(--gf-text); border: 1px solid color-mix(in oklch, var(--gold-pill-glow) 28%, transparent); }
+.gf-pill-toolbar { padding: 6px 10px; font-size: 13px; }
+
+/* 1.7.0 T17 — Library row simplification. The row is a click-to-expand
+   accordion: collapsed = name + version + chips + kebab, expanded =
+   adds an inline drawer with source pills, audit details, and per-mod
+   actions. The main button covers everything except the kebab so
+   clicks anywhere except the kebab toggle the drawer. */
+.gf-modrow {
+  border: 1px solid var(--indigo-line);
+  border-radius: 8px;
+  background: var(--indigo-panel);
+  overflow: hidden;
+  transition: border-color 120ms ease;
+}
+.gf-modrow:hover { border-color: color-mix(in oklch, var(--blue-line) 50%, transparent); }
+.gf-modrow.gf-mod-pinned { border-inline-start: 2px solid var(--gf); }
+.gf-modrow-meta {
+  /* Description/note sit in the identity column — align flush-left with
+     the title + version line above (no extra indent). */
+  margin-top: 4px;
+}
+.gf-modrow-desc {
+  font-size: 12px;
+  color: var(--ink-dim);
+  margin: 0;
+  /* Full description. The view switcher's Compact mode hides .gf-modrow-meta
+     for density, so Comfortable shows the whole thing — wrap onto as many
+     lines as it needs instead of clamping to one with an ellipsis. */
+  white-space: normal;
+  line-height: 1.45;
+}
+.gf-modrow-note {
+  font-size: 11px;
+  color: var(--ink-dim);
+  font-style: italic;
+  margin: 2px 0 0 0;
+  white-space: normal;
+  line-height: 1.4;
+}
+.gf-source-conflict-warning {
+  color: var(--ember-bright);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.gf-set-label { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.gf-set-desc { font-size: 12px; color: var(--ink-mute); margin-top: 2px; }
+.gf-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-dim);
+  margin: 18px 0 8px;
+}
+
+/* ── Backup row ───────────────────────────────────────────────────── */
+.gf-backup {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px;
+  background: var(--indigo-panel);
+  border: 1px solid var(--indigo-line);
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+.gf-backup-icon {
+  width: 32px; height: 32px;
+  border-radius: 7px;
+  background: var(--indigo-elev);
+  display: grid; place-items: center;
+  font-size: 14px;
+  color: var(--ink-mute);
+  flex-shrink: 0;
+}
+.gf-backup-time { font-size: 13px; font-weight: 600; color: var(--ink); }
+.gf-backup-meta { font-size: 11.5px; color: var(--ink-mute); margin-top: 2px; }
+
+/* ── Banners (game running, app update) ───────────────────────────── */
+.gf-banner {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid;
+  margin: 0 0 14px;
+}
+.gf-banner-icon { font-size: 16px; flex-shrink: 0; display: inline-flex; }
+.gf-banner-warn {
+  background: color-mix(in oklch, var(--ember-edge) 12%, transparent);
+  border-color: color-mix(in oklch, var(--ember-edge) 40%, transparent);
+  color: var(--amber-ink);
+}
+.gf-banner-info {
+  background: color-mix(in oklch, var(--info) 14%, transparent);
+  border-color: color-mix(in oklch, var(--info) 40%, transparent);
+  color: var(--info-text);
+}
+.gf-banner-security-note {
+  font-size: 12px;
+  margin-top: 4px;
+  opacity: 0.72;
+}
+.gf-modpack-out-sync {
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.gf-modpack-out-sync-text {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.gf-modpack-out-sync-text span {
+  color: var(--ink-mute);
+}
+
+/* ── Settings sub-tabs ────────────────────────────────────────────── */
+.gf-tabs-settings {
+  border-bottom: 1px solid var(--indigo-line);
+  border: 0;
+  border-bottom: 1px solid var(--indigo-line);
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  width: 100%;
+  margin-top: 4px;
+  gap: 2px;
+}
+.gf-tabs-settings .gf-tab {
+  border-radius: 6px 6px 0 0;
+  padding: 8px 14px;
+  font-size: 13px;
+  position: relative;
+}
+.gf-tabs-settings .gf-tab.active {
+  background: transparent;
+  color: var(--ink);
+}
+.gf-tabs-settings .gf-tab.active::after {
+  content: '';
+  position: absolute;
+  inset-inline: 8px; bottom: -1px;
+  height: 2px;
+  background: var(--gf);
+}
+
+/* ── Hero (single-hero home) ──────────────────────────────────────── */
+.gf-hero {
+  background: linear-gradient(180deg, var(--indigo-hover2), var(--indigo-panel-2));
+  border: 1px solid var(--indigo-line);
+  border-radius: 14px;
+  padding: 28px;
+  margin-top: 4px;
+}
+.gf-hero-eyebrow {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--ink-dim);
+  margin-bottom: 8px;
+}
+.gf-hero-title {
+  font-size: 28px; font-weight: 600; letter-spacing: -0.02em;
+  color: var(--ink);
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.gf-hero-meta { font-size: 13px; color: var(--ink-mute); margin-top: 6px; }
+.gf-hero-actions { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+.gf-hero-shortcut-tip {
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: var(--ink-dim);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+/* Launcher-first hero (1.7) ───────────────────────────────────────────
+   Active state: name + meta on the left, one prominent Play button on
+   the right. Wraps on narrow widths so Play sits below the meta block.
+   Empty state: stacked friendly copy with three big CTAs underneath. */
+.gf-hero-active-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.gf-hero-active-meta { flex: 1 1 240px; min-width: 0; }
+.gf-hero-pills { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.gf-hero-play { font-size: 15px; padding: 12px 26px; flex-shrink: 0; }
+
+.gf-hero-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+.gf-hero-empty-title {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+}
+.gf-hero-empty-body {
+  font-size: 14px;
+  color: var(--ink-mute);
+  margin: 0 0 8px 0;
+  max-width: 64ch;
+}
+.gf-hero-empty-ctas {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+/* Prominent share-code chip in the hero — click to copy, with a paired
+   "copy as message" sub-action for one-liner sharing in Discord/etc.
+   Sized to feel like the primary share affordance, not a hidden one. */
+.gf-sharecode-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.gf-sharecode-chip {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--gf-tint);
+  border: 1px solid var(--gf-line);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+  text-align: start;
+  font-family: inherit;
+}
+.gf-sharecode-chip:hover {
+  background: color-mix(in oklch, var(--ok-deep) 18%, transparent);
+  border-color: color-mix(in oklch, var(--ok-bright) 55%, transparent);
+}
+.gf-sharecode-chip:focus-visible {
+  outline: 2px solid var(--gf);
+  outline-offset: 2px;
+}
+.gf-sharecode-eyebrow {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gf);
+  white-space: nowrap;
+}
+.gf-sharecode-value {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gf-sharecode-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gf);
+  white-space: nowrap;
+}
+.gf-sharecode-chip.is-copied { border-color: var(--ok); }
+.gf-sharecode-chip.is-copied .gf-sharecode-action,
+.gf-sharecode-chip.is-copied .gf-sharecode-eyebrow {
+  color: var(--ok);
+}
+.gf-sharecode-msg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid var(--indigo-line);
+  color: var(--ink-mute);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.gf-sharecode-msg-btn:hover {
+  background: var(--indigo-elev);
+  color: var(--ink);
+  border-color: var(--indigo-line);
+}
+.gf-sharecode-msg-btn.is-copied {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+/* ── About footer on Home ────────────────────────────────────────── */
+.gf-about-footer {
+  /* Stick to the bottom of the scroll area when Home content is shorter
+     than the viewport. The parent .gf-body is already a flex column with
+     flex:1, so margin-top:auto pushes us all the way down. On tall pages
+     the auto-margin collapses to 0 and a regular padding-top keeps the
+     divider from crashing into the last content row. */
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--indigo-line);
+}
+.gf-about-footer-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-mute);
+  flex-wrap: wrap;
+}
+.gf-about-footer-glyph {
+  color: var(--gf);
+  font-size: 14px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.gf-about-footer-text {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.gf-about-footer-text strong { color: var(--ink); font-weight: 600; }
+.gf-about-footer-sep { color: var(--ink-dim); margin: 0 2px; }
+.gf-about-footer-link {
+  color: var(--gf);
+  text-decoration: none;
+}
+.gf-about-footer-link:hover { text-decoration: underline; }
+.gf-about-footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+/* ── Quick add ────────────────────────────────────────────────────── */
+.gf-quickadd {
+  margin-top: 22px;
+  background: var(--indigo-panel);
+  border: 1px solid var(--indigo-line);
+  border-radius: 10px;
+  padding: 18px 20px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.gf-quickadd-eyebrow {
+  font-size: 10.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--ink-dim);
+}
+/* One-shot pulse to draw the eye when "Add pack" is triggered from
+   another part of the UI (profile kebab today). Three soft yellow
+   glows over ~1.4s, then back to normal. */
+.gf-quickadd-pulse {
+  animation: gf-quickadd-pulse 1.4s ease-in-out;
+  border-color: var(--gf);
+}
+@keyframes gf-quickadd-pulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in oklch, var(--gf-glow) 0%, transparent); border-color: var(--indigo-line); }
+  20%  { box-shadow: 0 0 0 6px color-mix(in oklch, var(--gf-glow) 35%, transparent); border-color: var(--gf); }
+  50%  { box-shadow: 0 0 0 2px color-mix(in oklch, var(--gf-glow) 15%, transparent); border-color: var(--gf); }
+  80%  { box-shadow: 0 0 0 6px color-mix(in oklch, var(--gf-glow) 25%, transparent); border-color: var(--gf); }
+  100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--gf-glow) 0%, transparent); border-color: var(--indigo-line); }
+}
+
+/* Inline link styled as text. Used for "View all in Profiles" etc. */
+.gf-link-button {
+  background: none;
+  border: 0;
+  color: var(--ink-mute);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.gf-link-button:hover { color: var(--gf); background: var(--indigo-hover); }
+.gf-link-button:focus-visible {
+  outline: 2px solid var(--gf);
+  outline-offset: 2px;
+}
+
+/* Lucide icon size override inside gf-buttons (sized by fontSize/gap) */
+.gf-btn svg, .gf-btn-2 svg, .gf-btn-3 svg { flex-shrink: 0; }
+
+/* ── Profile-switcher popover ─────────────────────────────────────── */
+.gf-pop {
+  position: absolute;
+  width: 320px;
+  background: var(--indigo-panel);
+  border: 1px solid var(--indigo-line);
+  border-radius: 10px;
+  box-shadow: 0 18px 50px var(--scrim-strong);
+  padding: 6px;
+  z-index: 50;
+}
+.gf-pop-head {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-dim);
+  padding: 8px 10px 6px;
+}
+.gf-pop-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.gf-pop-item:hover { background: var(--indigo-elev); }
+.gf-pop-item.active { background: var(--indigo-elev); }
+.gf-pop-item-name { font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--ink); }
+.gf-pop-item-meta { font-size: 11px; color: var(--ink-dim); margin-top: 2px; }
+.gf-pop-foot {
+  display: flex; gap: 4px;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--indigo-line);
+}
+
+/* While the menu is open, lift the wrapper above following rows. This is
+   enough on its own for containers that DON'T create a stacking context
+   (e.g. `.gf-card`, whose `transition` alone doesn't establish one) — issue
+   #162. */
+.gf-kebab-open { z-index: 60; }
+
+/* …but `.gf-profile-library-row` / `.gf-load-order-row` DO create a stacking
+   context via `will-change: transform`, which traps the wrapper's z-index
+   inside the row. Lifting the wrapper alone can't escape that, so the next
+   sibling row still paints over the open menu. Lift the owning row too. The
+   `.gf-card` selector is harmless (no stacking context) but keeps the hook
+   uniform should a card gain a transform later. (#162) */
+.gf-profile-library-row:has(.gf-kebab-open),
+.gf-load-order-row:has(.gf-kebab-open),
+.gf-card:has(.gf-kebab-open) {
+  position: relative;
+  z-index: 60;
+}
+
+.gf-kebab {
+  position: absolute; top: 100%; inset-inline-end: 0; margin-top: 4px;
+  min-width: 240px; z-index: 10;
+  box-sizing: border-box;
+  background: var(--indigo-elev);
+  border: 1px solid var(--indigo-line);
+  border-radius: 9px;
+  padding: 5px 0;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 2px 6px rgba(0,0,0,0.3);
+}
+.gf-kebab-top {
+  top: auto;
+  bottom: 100%;
+  margin-top: 0;
+  margin-bottom: 4px;
+}
+.gf-kebab-scrollable {
+  max-height: var(--gf-kebab-max-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.gf-kebab-section { padding: 2px 0; }
+.gf-kebab-head {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.6px;
+  text-transform: uppercase; color: var(--ink-dim);
+  padding: 5px 12px 4px;
+}
+.gf-kebab-item {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; padding: 7px 12px;
+  background: transparent; border: 0; cursor: pointer;
+  font-size: 12.5px; color: var(--ink-mute); text-align: start;
+  font-family: inherit;
+}
+.gf-kebab-item:hover { background: var(--indigo-line); color: var(--ink); }
+.gf-kebab-ico {
+  width: 16px; text-align: center; font-size: 12px; opacity: 0.85;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.gf-kebab-item-multiline { align-items: flex-start; padding-top: 8px; padding-bottom: 8px; }
+.gf-kebab-item-multiline .gf-kebab-ico { margin-top: 1px; }
+.gf-kebab-label { display: block; font-weight: 500; }
+.gf-kebab-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-dim);
+  line-height: 1.35;
+  white-space: normal;
+  max-width: 240px;
+}
+.gf-kebab-item:hover .gf-kebab-desc { color: var(--ink-mute); }
+.gf-kebab-divider { height: 1px; background: var(--indigo-line); margin: 4px 0; }
+.gf-kebab-danger { color: var(--danger-bright); }
+.gf-kebab-danger:hover { background: color-mix(in oklch, var(--danger-edge) 18%, transparent); color: var(--danger-ink-3); }
+
+.gf-src-edit {
+  background: color-mix(in oklch, var(--panel-deep) 70%, transparent);
+  border: 1px solid var(--indigo-line);
+  border-top: 0;
+  border-radius: 0 0 9px 9px;
+  padding: 14px 16px 12px;
+  margin-top: -8px;
+  margin-bottom: 8px;
+}
+.gf-src-edit-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.gf-src-edit-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.gf-src-edit-sub { font-size: 11.5px; color: var(--ink-dim); margin-top: 2px; }
+.gf-src-edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.gf-src-edit-field { display: flex; flex-direction: column; gap: 5px; }
+.gf-src-edit-label {
+  font-size: 11.5px; font-weight: 500; color: var(--ink-mute);
+  display: flex; align-items: center;
+}
+.gf-src-edit-clear {
+  margin-inline-start: auto; font-size: 10.5px; color: var(--ink-dim);
+  cursor: pointer; text-decoration: underline;
+  background: transparent; border: 0; font-family: inherit;
+}
+.gf-src-edit-clear:hover { color: var(--danger-bright); }
+.gf-src-edit-input {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--indigo-deep); border: 1px solid var(--indigo-line);
+  border-radius: 6px; padding: 0 10px;
+}
+/* The container originally only styled `input`; the Note textarea fell
+   through to default browser styling (light bg, mismatched border,
+   no width fill) inside a flex row, producing the cramped/malformed
+   look reported by users. Apply the same chrome to both. */
+.gf-src-edit-input input,
+.gf-src-edit-input textarea {
+  flex: 1; background: transparent; border: 0; outline: 0;
+  font-size: 11.5px; color: var(--ink); padding: 8px 0;
+}
+.gf-src-edit-input input {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+.gf-src-edit-input textarea {
+  font-family: inherit;
+  resize: vertical;
+  min-height: 30px;
+  width: 100%;
+}
+/* Textareas span multiple rows so vertical centering crops them.
+   Switch this container to top-aligned for textarea-containing fields. */
+.gf-src-edit-input:has(textarea) {
+  align-items: stretch;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.gf-src-edit-status {
+  font-size: 10.5px; padding: 2px 7px; border-radius: 999px;
+  white-space: nowrap;
+}
+.gf-src-edit-status-ok { color: var(--ok); background: color-mix(in oklch, var(--ok) 18%, transparent); }
+.gf-src-edit-status-empty { color: var(--ink-dim); background: var(--indigo-line); }
+.gf-src-edit-hint { font-size: 10.5px; color: var(--ink-dim); }
+.gf-src-edit-hint code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  background: var(--indigo-line); padding: 1px 5px; border-radius: 3px;
+  margin-inline-end: 4px; color: var(--ink-mute);
+}
+.gf-tag-chip-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  margin-top: 6px;
+}
+.gf-tag-chip-label { font-size: 10.5px; color: var(--ink-dim); margin-inline-end: 2px; }
+.gf-tag-chip {
+  font-size: 11px; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--indigo-line); background: transparent;
+  color: var(--ink-mute); cursor: pointer;
+}
+.gf-tag-chip:hover { border-color: var(--gold); color: var(--ink); }
+.gf-src-edit-foot {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid var(--indigo-line);
+}
+
+/* ── Batch 3: modals / banners / patterns ─────────────────────────────── */
+.gf-modal-back {
+  position: fixed; inset: 0; z-index: 50;
+  background: color-mix(in oklch, var(--well-base) 60%, transparent);
+  backdrop-filter: blur(4px);
+  display: grid; place-items: center;
+  animation: gf-fade-in 0.18s ease-out;
+}
+.gf-modal {
+  background: var(--indigo-panel);
+  border: 1px solid var(--indigo-line);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  display: flex; flex-direction: column;
+  max-height: 90%;
+  animation: gf-modal-pop 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes gf-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes gf-modal-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.gf-modal-head {
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--indigo-line);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+}
+.gf-modal-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+.gf-modal-sub { font-size: 12.5px; color: var(--ink-mute); margin-top: 4px; }
+.gf-modal-body { padding: 14px 18px; overflow-y: auto; }
+.gf-modal-foot {
+  padding: 12px 18px; border-top: 1px solid var(--indigo-line);
+  display: flex; align-items: center; gap: 6px;
+}
+.gf-launch-health {
+  width: min(560px, calc(100vw - 32px));
+}
+.gf-launch-health-foot {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.gf-launch-health-primary {
+  white-space: normal;
+  text-align: center;
+  justify-content: center;
+  max-inline-size: min(100%, 210px);
+  overflow-wrap: anywhere;
+}
+.gf-launch-health-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.gf-launch-health-heading > svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--warn-ink);
+}
+.gf-launch-health-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gf-launch-health-band {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in oklch, var(--warn-ink) 30%, transparent);
+  border-radius: 7px;
+  background: color-mix(in oklch, var(--warn-ink) 10%, transparent);
+}
+.gf-launch-health-band > svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--warn-ink);
+}
+.gf-launch-health-band-title,
+.gf-launch-health-section-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.gf-launch-health-meta {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--ink-mute);
+}
+.gf-launch-health-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.gf-launch-health-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.gf-launch-health-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 7px 9px;
+  border: 1px solid var(--indigo-line);
+  border-radius: 6px;
+  background: color-mix(in oklch, var(--well-base) 45%, transparent);
+  font-size: 12px;
+}
+.gf-launch-health-list li span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.gf-launch-health-list li span:last-child {
+  color: var(--ink-mute);
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.gf-launch-health-more {
+  font-size: 11.5px;
+  color: var(--ink-mute);
+}
+@media (max-width: 560px) {
+  .gf-launch-health-foot > button {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .gf-launch-health-primary {
+    flex-basis: 100% !important;
+    max-inline-size: 100%;
+  }
+  .gf-launch-health-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+  .gf-launch-health-list li span:last-child {
+    white-space: normal;
+  }
+}
+.gf-update-plan {
+  width: min(680px, calc(100vw - 32px));
+  max-height: min(900px, 90vh);
+  min-height: 0;
+  overflow: hidden;
+}
+.gf-update-plan > .gf-modal-head,
+.gf-update-plan > .gf-update-plan-foot { flex: 0 0 auto; }
+.gf-update-plan-body {
+  min-height: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.gf-update-plan-select-actions { display: flex; gap: 6px; justify-content: flex-end; }
+.gf-update-plan-list { display: flex; flex-direction: column; gap: 7px; }
+.gf-update-plan-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--indigo-line); border-radius: 7px; }
+.gf-update-plan-copy { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gf-update-plan-copy span { color: var(--ink-mute); font-size: 12px; overflow-wrap: anywhere; }
+.gf-update-plan-marker { display: grid; place-items: center; color: var(--ink-mute); }
+.gf-update-plan-foot { justify-content: flex-end; flex-wrap: wrap; }
+@media (max-width: 520px) {
+  .gf-update-plan-row { grid-template-columns: 22px minmax(0, 1fr); }
+  .gf-update-plan-row > button { grid-column: 2; justify-self: start; white-space: normal; }
+  .gf-update-plan-foot .gf-btn { white-space: normal; text-align: center; }
+}
+.gf-app-blocker {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: grid;
+  place-items: center;
+  background: color-mix(in oklch, var(--well-base) 72%, transparent);
+  backdrop-filter: blur(4px);
+  cursor: wait;
+}
+.gf-app-blocker-panel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 220px;
+  padding: 14px 16px;
+  border: 1px solid var(--indigo-line);
+  border-radius: 8px;
+  background: var(--indigo-panel);
+  box-shadow: 0 18px 44px rgba(0,0,0,0.42);
+}
+.gf-app-blocker-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Mod list rendered inside BrowseModpackDetail — one row per mod with
+ * version aligned to the right. Kept lightweight to match the
+ * read-only "preview before install" framing. */
+.gf-mod-list {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--indigo-line);
+  border-radius: 7px; overflow: hidden;
+  background: color-mix(in oklch, var(--panel-deep) 50%, transparent);
+}
+.gf-mod-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 12px; font-size: 12.5px; color: var(--ink);
+  border-bottom: 1px solid var(--indigo-line);
+}
+.gf-mod-row:last-child { border-bottom: 0; }
+.gf-dim { color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+
+.gf-field { margin-bottom: 12px; }
+.gf-field-label { display: block; font-size: 11.5px; color: var(--ink-mute); margin-bottom: 5px; font-weight: 500; }
+.gf-includes { background: color-mix(in oklch, var(--panel-deep) 50%, transparent); border: 1px solid var(--indigo-line); border-radius: 7px; padding: 9px 12px; }
+.gf-includes-row { font-size: 12.5px; color: var(--ink-mute); padding: 3px 0; }
+.gf-includes-stat { display: inline-block; min-width: 24px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.gf-share-code {
+  display: flex; align-items: center; gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  background: var(--indigo-deep); border: 1px solid var(--gf-line);
+  border-radius: 8px; margin-bottom: 12px;
+}
+.gf-share-code-text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 160px; min-width: 0; }
+.gf-share-code-eyebrow { font-size: 10.5px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.6px; }
+.gf-share-code-value {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 17px; font-weight: 700; letter-spacing: 0.5px;
+  color: var(--gf);
+  overflow-wrap: anywhere;
+}
+.gf-share-code-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Subscription change list */
+.gf-changelist { display: flex; flex-direction: column; gap: 4px; }
+.gf-changelist-row {
+  display: grid; grid-template-columns: 100px 1fr auto;
+  gap: 10px; align-items: center;
+  padding: 8px 10px; border-radius: 6px;
+  background: color-mix(in oklch, var(--panel-deep) 50%, transparent);
+  font-size: 12.5px;
+}
+.gf-cl-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.4px; padding: 2px 7px; border-radius: 4px; text-align: center; }
+.gf-cl-name { color: var(--ink); font-weight: 600; }
+.gf-cl-meta { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; color: var(--ink-dim); }
+.gf-cl-add .gf-cl-tag { background: color-mix(in oklch, var(--ok) 20%, transparent); color: var(--ok); }
+.gf-cl-upd .gf-cl-tag { background: color-mix(in oklch, var(--gold-tint-base) 20%, transparent); color: var(--gf); }
+.gf-cl-rem .gf-cl-tag { background: color-mix(in oklch, var(--danger-edge) 18%, transparent); color: var(--danger-bright); }
+
+/* Browse mod detail */
+.gf-detail { background: var(--indigo-deep); height: 100%; overflow-y: auto; }
+.gf-detail-hero { height: 160px; }
+.gf-detail-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.gf-detail-content { font-size: 12.5px; color: var(--ink-mute); }
+
+/* Drag-drop overlay */
+.gf-dropzone {
+  position: absolute; inset: 0; z-index: 60;
+  background: color-mix(in oklch, var(--well-base) 70%, transparent);
+  backdrop-filter: blur(2px);
+  display: grid; place-items: center;
+  pointer-events: none;
+}
+.gf-dropzone-card {
+  width: 420px; padding: 40px 30px; text-align: center;
+  background: var(--indigo-panel);
+  border: 2px dashed var(--gf);
+  border-radius: 14px;
+  box-shadow: 0 0 0 8px var(--gf-line);
+}
+.gf-dropzone-icon {
+  width: 56px; height: 56px; border-radius: 14px;
+  background: var(--gf); color: var(--gf-ink);
+  display: grid; place-items: center;
+  font-size: 24px; font-weight: 700;
+  margin: 0 auto 14px;
+}
+.gf-dropzone-title { font-size: 17px; font-weight: 600; color: var(--ink); }
+.gf-dropzone-sub { font-size: 12.5px; color: var(--ink-mute); margin-top: 6px; }
+
+/* Auto-detect modal */
+.gf-detect-stats { display: flex; gap: 8px; margin-bottom: 12px; }
+.gf-detect-stat {
+  flex: 1; padding: 10px 12px; border-radius: 7px;
+  font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums;
+  display: flex; align-items: baseline; gap: 8px;
+}
+.gf-detect-stat span { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+.gf-detect-stat.ok { background: color-mix(in oklch, var(--ok) 15%, transparent); color: var(--ok); }
+.gf-detect-stat.warn { background: color-mix(in oklch, var(--ember-edge) 15%, transparent); color: var(--amber-ink); }
+.gf-detect-stat.err { background: color-mix(in oklch, var(--danger-edge) 15%, transparent); color: var(--danger-ink-3); }
+.gf-detect-list { display: flex; flex-direction: column; gap: 4px; }
+.gf-detect-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px; border-radius: 6px;
+  background: color-mix(in oklch, var(--panel-deep) 50%, transparent); font-size: 12.5px;
+}
+.gf-detect-led { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex-shrink: 0; }
+.gf-detect-warn .gf-detect-led { background: var(--warn-led); }
+.gf-detect-err .gf-detect-led { background: var(--danger); }
+.gf-detect-name { font-weight: 600; color: var(--ink); min-width: 130px; }
+.gf-detect-match { flex: 1; font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--ink-dim); }
+
+/* Empty state */
+.gf-empty {
+  text-align: center; padding: 60px 30px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.gf-empty-art {
+  width: 72px; height: 72px; border-radius: 16px;
+  background: var(--indigo-elev); border: 1px solid var(--indigo-line);
+  color: var(--ink-mute); font-size: 32px;
+  display: grid; place-items: center; margin-bottom: 18px;
+}
+.gf-empty-title { font-size: 16px; font-weight: 600; color: var(--ink); }
+.gf-empty-sub { font-size: 13px; color: var(--ink-mute); margin-top: 6px; max-width: 420px; line-height: 1.5; }
+
+/* Loading */
+.gf-loading-card {
+  width: 380px; padding: 26px; border-radius: 12px;
+  background: var(--indigo-panel); border: 1px solid var(--indigo-line);
+  text-align: center;
+}
+.gf-spinner {
+  width: 36px; height: 36px; margin: 0 auto 14px;
+  border: 3px solid var(--indigo-line);
+  border-top-color: var(--gf);
+  border-radius: 50%;
+  animation: gf-spin 0.8s linear infinite;
+}
+@keyframes gf-spin { to { transform: rotate(360deg); } }
+.gf-loading-msg { font-size: 14px; font-weight: 600; color: var(--ink); }
+.gf-loading-sub { font-size: 12px; color: var(--ink-mute); margin-top: 4px; }
+.gf-loading-step { font-size: 11px; color: var(--ink-dim); margin-top: 8px; font-family: ui-monospace, monospace; }
+
+.gf-app-crash-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.gf-app-crash-panel {
+  width: min(640px, 100%);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 22px;
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow-lg);
+}
+
+.gf-app-crash-panel svg {
+  color: var(--danger);
+}
+
+.gf-app-crash-panel h1 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.gf-app-crash-panel p {
+  margin: 0 0 14px;
+  color: var(--ink-mute);
+  line-height: 1.5;
+}
+
+.gf-app-crash-panel pre {
+  max-height: 140px;
+  overflow: auto;
+  margin: 0 0 16px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--field);
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Toasts */
+.gf-toasts {
+  position: fixed; bottom: 18px; inset-inline-end: 18px; z-index: 70;
+  display: flex; flex-direction: column; gap: 8px;
+  width: 340px;
+  pointer-events: none;
+}
+.gf-toast {
+  pointer-events: none;
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 11px 13px; border-radius: 9px;
+  background: var(--indigo-elev); border: 1px solid var(--indigo-line);
+  font-size: 12.5px; color: var(--ink);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+.gf-toast button { pointer-events: auto; }
+.gf-toast-ico { font-size: 14px; width: 18px; text-align: center; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+.gf-toast-success { border-inline-start: 3px solid var(--ok); }
+.gf-toast-info { border-inline-start: 3px solid var(--info); }
+.gf-toast-error { border-inline-start: 3px solid var(--danger); }
+@keyframes gfspin { to { transform: rotate(360deg); } }
+
+/* Onboarding wizard chrome */
+.gf-wiz-back { position: absolute; inset: 0; z-index: 50; background: color-mix(in oklch, var(--well-base) 85%, transparent); display: grid; place-items: center; }
+.gf-wiz {
+  width: 640px; max-width: 90%; max-height: 90%;
+  background: var(--indigo-panel); border: 1px solid var(--indigo-line);
+  border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  display: flex; flex-direction: column;
+}
+.gf-wiz-head { padding: 16px 24px 4px; }
+.gf-wiz-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+.gf-wiz-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-mute); margin-bottom: 6px; }
+.gf-wiz-title { font-size: 22px; font-weight: 700; color: var(--ink); }
+.gf-wiz-sub { font-size: 13.5px; color: var(--ink-mute); margin-top: 6px; }
+.gf-wiz-body { padding: 18px 24px 4px; flex: 1; overflow-y: auto; }
+.gf-wiz-foot { padding: 14px 20px; border-top: 1px solid var(--indigo-line); display: flex; align-items: center; gap: 6px; }
+
+.gf-wiz-detect {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px; background: var(--indigo-deep); border-radius: 10px;
+  border: 1px solid var(--indigo-line);
+}
+.gf-wiz-detect.ok { border-color: color-mix(in oklch, var(--green-edge) 50%, transparent); background: color-mix(in oklch, var(--green-edge) 8%, transparent); }
+.gf-wiz-detect.err { border-color: color-mix(in oklch, var(--danger) 50%, transparent); background: color-mix(in oklch, var(--danger) 8%, transparent); }
+.gf-wiz-detect-ico { font-size: 22px; width: 36px; text-align: center; }
+.gf-wiz-detect-t { font-size: 14px; font-weight: 600; color: var(--ink); }
+.gf-wiz-detect-s { font-size: 12px; color: var(--ink-mute); margin-top: 3px; font-family: ui-monospace, monospace; }
+
+/* Validation states (input + helper text) */
+.gf-input-row { display: flex; gap: 6px; align-items: stretch; }
+.gf-input-row .gf-set-input { flex: 1; }
+.gf-set-input.is-ok { border-color: var(--green-line); }
+.gf-set-input.is-err { border-color: var(--danger-line-strong); }
+/* Render native control chrome dark so <select> popups show light,
+   readable <option> text instead of the OS default (light popup + faint
+   text) — same reason .gf-sort-control select sets this. */
+.gf-set-input { color-scheme: var(--app-color-scheme); }
+/* Belt-and-suspenders for browsers that honor option styling: dark popup
+   rows with readable text (matches .gf-sort-control select option). */
+.gf-set-input option {
+  background-color: var(--indigo-panel);
+  color: var(--ink);
+}
+.gf-help { font-size: 11.5px; margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+.gf-help.ok { color: var(--ok); }
+.gf-help.err { color: var(--danger-ink); }
+.gf-help.warn { color: var(--amber-ink-2); }
+.gf-help.muted { color: var(--ink-mute); }
+
+.gf-language-select,
+.gf-theme-select {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  max-width: 220px;
+}
+.gf-language-select .gf-field-label,
+.gf-theme-select .gf-field-label { margin-bottom: 0; }
+.gf-language-select select,
+.gf-theme-select select { min-width: 180px; }
+/* Native <option> elements inherit unpredictable system colors on
+   Windows/Linux against the dark panel background — the dropdown
+   list rendered nearly invisible. Force readable contrast. */
+.gf-language-select select option,
+.gf-theme-select select option {
+  background-color: var(--indigo-panel);
+  color: var(--ink);
+}
+.gf-language-select.compact {
+  align-items: flex-end;
+  max-width: 180px;
+}
+.gf-language-select.compact select {
+  min-width: 150px;
+  height: 28px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+@media (max-width: 560px) {
+  .gf-wiz-head-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .gf-language-select.compact {
+    align-items: flex-start;
+  }
+}
+
+/* Logs viewer */
+.gf-logs {
+  display: flex; flex-direction: column;
+  background: var(--indigo-deep); border: 1px solid var(--indigo-line);
+  border-radius: 9px; overflow: hidden; height: 100%;
+}
+.gf-logs-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; border-bottom: 1px solid var(--indigo-line);
+  background: var(--indigo-panel);
+  /* Wrap the toolbar onto a second row at narrow widths so the right-most
+     buttons (Send to support, Close) stay inside the viewport instead of
+     drifting offscreen. */
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.gf-logs-bar input { min-width: 140px; }
+@media (max-width: 720px) {
+  .gf-logs-bar input { flex-basis: 100%; min-width: 0; order: 99; }
+}
+.gf-launch-diagnostics {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid color-mix(in oklch, var(--danger-edge) 35%, transparent);
+  background: color-mix(in oklch, var(--danger-deep) 10%, transparent);
+  color: var(--ink);
+}
+.gf-launch-diagnostics > svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--danger-ink);
+}
+.gf-launch-diagnostics-main {
+  min-width: 0;
+  flex: 1;
+}
+.gf-launch-diagnostics-title {
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.gf-launch-diagnostics-copy,
+.gf-launch-diagnostics-list {
+  margin-top: 3px;
+  color: var(--ink-mute);
+  font-size: 11.5px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .gf-launch-diagnostics {
+    flex-wrap: wrap;
+  }
+  .gf-launch-diagnostics .gf-btn-2 {
+    margin-left: 28px;
+  }
+}
+.gf-logs-body {
+  font-family: ui-monospace, "JetBrains Mono", Menlo, monospace;
+  font-size: 11.5px; line-height: 1.55;
+  padding: 10px 12px; overflow-y: auto; flex: 1;
+}
+.gf-log-line { display: grid; grid-template-columns: 88px 60px 1fr; gap: 10px; padding: 1px 0; }
+.gf-log-line .ts { color: var(--ink-mute); }
+.gf-log-line .lvl { font-weight: 600; }
+.gf-log-line .msg { color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+.gf-log-line.info .lvl { color: var(--info-ink); }
+.gf-log-line.warn .lvl { color: var(--warn-ink); }
+.gf-log-line.err  .lvl { color: var(--danger-ink); }
+.gf-log-line.dbg  .lvl { color: var(--ink-mute); }
+.gf-log-line.err .msg { color: var(--danger-text); }
+.gf-chip-filter { font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--indigo-line); background: transparent; color: var(--ink-mute); cursor: pointer; }
+.gf-chip-filter.on { background: var(--gold); color: #1a1306; border-color: var(--gold); font-weight: 600; }
+
+/* Game-launch states */
+.gf-launch-back { position: absolute; inset: 0; z-index: 60; background: color-mix(in oklch, var(--well-deepest) 92%, transparent); display: grid; place-items: center; }
+.gf-launch-card { text-align: center; max-width: 460px; padding: 24px; }
+.gf-launch-t { font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.gf-launch-s { font-size: 13px; color: var(--ink-mute); margin-bottom: 18px; }
+.gf-launch-spinner {
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 3px solid var(--indigo-line);
+  border-top-color: var(--gold);
+  margin: 0 auto 14px; animation: gfspin 0.9s linear infinite;
+}
+@keyframes gfblink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+/* Diagnostic bundle list */
+.gf-diag-list { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: var(--indigo-deep); border: 1px solid var(--indigo-line); border-radius: 9px; }
+.gf-diag-item { display: flex; align-items: center; gap: 10px; font-size: 12px; padding: 4px 0; color: var(--ink-mute); }
+.gf-diag-item .check { color: var(--ok); }
+/* "Report a bug" describe field + the "attached automatically" note. */
+.gf-bug-describe-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.gf-bug-describe {
+  width: 100%;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--indigo-deep);
+  border: 1px solid var(--indigo-line);
+  border-radius: 7px;
+  padding: 9px 11px;
+  resize: vertical;
+  margin-bottom: 14px;
+}
+.gf-bug-describe:focus { border-color: var(--gf-line, var(--gf)); outline: none; }
+.gf-diag-attached-note {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-dim);
+  margin-bottom: 7px;
+}
+
+/* What's-new card — shown on Home after release. Calm gold accent so it
+   stands out without screaming. Per-version dismiss via localStorage. */
+.gf-whatsnew { border: 1px solid var(--gf-line); background: linear-gradient(180deg, color-mix(in oklch, var(--gf) 6%, transparent), transparent 50%); }
+.gf-whatsnew-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 12px; flex-wrap: wrap; }
+.gf-whatsnew-title { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); font-size: 13px; }
+.gf-whatsnew-title svg { color: var(--gf); }
+.gf-whatsnew-date { font-weight: 400; color: var(--ink-mute); font-size: 11.5px; }
+.gf-whatsnew-actions { display: flex; align-items: center; gap: 4px; }
+.gf-whatsnew-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; background: transparent; border: 1px solid var(--indigo-line); color: var(--ink-mute); font-size: 11px; cursor: pointer; }
+.gf-whatsnew-link:hover { color: var(--ink); border-color: var(--gf-line); background: var(--gf-tint); }
+.gf-whatsnew-close { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; border: 0; background: transparent; color: var(--ink-mute); cursor: pointer; }
+.gf-whatsnew-close:hover { background: var(--indigo-line); color: var(--ink); }
+.gf-whatsnew-body { font-size: 12.5px; color: var(--ink-mute); line-height: 1.5; }
+.gf-whatsnew-body p { margin: 0 0 8px 0; }
+.gf-whatsnew-body p:last-child { margin-bottom: 0; }
+.gf-whatsnew-body code { font-family: ui-monospace, monospace; font-size: 11.5px; background: var(--indigo-deep); padding: 1px 5px; border-radius: 3px; color: var(--ink); }
+.gf-whatsnew-strong { color: var(--ink); font-weight: 700; background: var(--gf-tint); border-radius: 4px; padding: 0 3px; }
+.gf-whatsnew-subhead { font-weight: 700; font-size: 12px; color: var(--ink); text-transform: uppercase; letter-spacing: 0.04em; margin: 10px 0 4px; }
+.gf-whatsnew-subhead:first-child { margin-top: 0; }
+.gf-whatsnew-bullets { margin: 0 0 8px 0; padding-inline-start: 18px; list-style: disc; }
+.gf-whatsnew-bullets li { margin-bottom: 4px; }
+.gf-whatsnew-note { margin-top: 8px; font-size: 11px; color: var(--ink-dim); font-style: italic; }
+/* Notice shown when the active locale isn't English: maintainer can't
+   verify translation accuracy. Sits on top of the release notes body. */
+.gf-whatsnew-locale-note {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 8px 10px; margin-bottom: 12px;
+  border: 1px solid var(--indigo-line);
+  background: color-mix(in oklch, var(--indigo-hover2) 50%, transparent);
+  border-radius: 6px;
+  font-size: 11.5px; color: var(--ink-mute); line-height: 1.45;
+}
+.gf-whatsnew-locale-note svg { color: var(--gf); flex: 0 0 auto; margin-top: 2px; }
+.gf-whatsnew-locale-link {
+  background: transparent; border: 0; padding: 0;
+  color: var(--gf); cursor: pointer; text-decoration: underline;
+  font: inherit;
+}
+.gf-whatsnew-locale-link:hover { color: var(--ink); }
+
+/* ── Browse Modpacks view ─────────────────────────────────────────── */
+.gf-view { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+.gf-view-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gf-view-title { font-size: 18px; font-weight: 700; color: var(--ink); margin: 0; }
+.gf-banner-error {
+  background: color-mix(in oklch, var(--danger-edge2) 12%, transparent);
+  border-color: color-mix(in oklch, var(--danger-edge2) 40%, transparent);
+  color: var(--danger-ink-2);
+}
+.gf-card-list { display: flex; flex-direction: column; gap: 10px; }
+.gf-card-clickable {
+  width: 100%; text-align: start; cursor: pointer;
+  background: var(--indigo-elev); border: 1px solid var(--indigo-line);
+  color: var(--ink); padding: 12px 14px; border-radius: 8px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.gf-card-clickable:hover { border-color: var(--indigo-line3); }
+.gf-card-title { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.gf-card-sub { font-size: 12px; color: var(--ink-mute); }
+.gf-skeleton {
+  background: linear-gradient(90deg, var(--indigo-elev) 0%, var(--indigo-shimmer) 50%, var(--indigo-elev) 100%);
+  background-size: 200% 100%;
+  animation: gf-skeleton-shimmer 1.4s linear infinite;
+  border-radius: 8px;
+}
+@keyframes gf-skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.gf-spin { animation: gf-spin 1s linear infinite; }
+@keyframes gf-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Container is .gf-help-view (NOT .gf-help — that's already taken by
+   the inline form-help text class up around line 2129). */
+.gf-help-view {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.gf-help-header h1 { margin: 0 0 4px 0; }
+.gf-help-subtitle { opacity: 0.7; margin: 0; color: var(--ink-mute); }
+
+/* ── Help section cards ───────────────────────────────────────────────
+ * Each section (Playing / Making / FAQ) is color-coded so the three
+ * groups read as distinct at a glance instead of one flat wall. The
+ * per-section accent is set on .gf-help-card-<accent> and consumed by
+ * the icon chip, the left border, and the step-number badges via the
+ * --help-accent / --help-accent-soft custom props. */
+.gf-help-card {
+  --help-accent: var(--gf);
+  --help-accent-soft: color-mix(in oklch, var(--gf) 16%, transparent);
+  border-inline-start: 3px solid var(--help-accent);
+}
+
+.gf-help-section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--indigo-line);
+}
+.gf-help-section-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.gf-help-section-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--help-accent-soft);
+  color: var(--help-accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Numbered step list — gold/green accent badges instead of raw <ol>
+   markers so the quick-starts feel like a checklist. */
+.gf-help-steps {
+  list-style: none;
+  padding-inline-start: 0;
+  margin: 0;
+  counter-reset: gf-help-step;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gf-help-steps li {
+  counter-increment: gf-help-step;
+  position: relative;
+  padding-inline-start: 34px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+}
+.gf-help-steps li::before {
+  content: counter(gf-help-step);
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--help-accent-soft);
+  color: var(--help-accent);
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.gf-faq { display: flex; flex-direction: column; }
+.gf-faq-item {
+  border-bottom: 1px solid var(--indigo-line);
+  padding: 2px 0;
+}
+.gf-faq-item:last-child { border-bottom: none; }
+.gf-faq-q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+  text-align: start;
+  padding: 11px 0;
+}
+.gf-faq-q:hover { color: var(--help-accent); }
+.gf-faq-q svg { transition: transform 0.15s; flex-shrink: 0; color: var(--help-accent); }
+.gf-faq-q .rot-r { transform: rotate(-90deg); }
+.gf-faq-item.open .gf-faq-q { color: var(--help-accent); }
+.gf-faq-answer {
+  padding: 2px 0 12px 22px;
+  color: var(--ink-mute);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* ── CreateModpackWizard ──────────────────────────────────────────────
+ * 4-step "create a modpack" guided dialog. Re-uses the existing
+ * .gf-modal-back / .gf-modal shell so the backdrop, blur, animation,
+ * and header/foot padding all match other dialogs (PublishModal etc.).
+ */
+.gf-create-wizard { width: min(640px, 95vw); max-height: 85vh; }
+.gf-create-wizard-step-indicator {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-mute);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  background: var(--indigo-elev);
+  border-radius: 999px;
+}
+
+/* ── Share Setup panel (inline GitHub setup inside PublishModal) ────
+ * Replaces the old red "Go to Settings" warning block. The panel sits
+ * inside .gf-modal-body and explains in plain language why GitHub is
+ * needed, then lets the curator paste a token without leaving the
+ * share flow. */
+.gf-share-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 0;
+}
+.gf-share-setup-title {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.gf-share-setup p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-mute);
+}
+.gf-share-setup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+.gf-share-setup-field label {
+  font-size: 11.5px;
+  color: var(--ink-mute);
+  font-weight: 500;
+}
+.gf-share-setup-field input {
+  background: var(--indigo-side);
+  border: 1px solid var(--indigo-line);
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  outline: none;
+}
+.gf-share-setup-field input:focus { border-color: var(--gf-line); }
+.gf-share-setup-error {
+  color: var(--danger-ink);
+  font-size: 12.5px;
+  padding: 8px 12px;
+  background: color-mix(in oklch, var(--danger-deep) 10%, transparent);
+  border: 1px solid color-mix(in oklch, var(--danger-deep) 35%, transparent);
+  border-radius: 7px;
+}
+.gf-share-setup-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.gf-create-wizard-strategy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gf-create-wizard-strategy-option {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--indigo-line);
+  background: var(--indigo-panel);
+  border-radius: 8px;
+  text-align: start;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+.gf-create-wizard-strategy-option:hover {
+  border-color: var(--gf-line, var(--indigo-line));
+  background: var(--indigo-elev);
+}
+.gf-create-wizard-strategy-option.is-active {
+  border-color: var(--gf-line, var(--indigo-line));
+  background: var(--indigo-elev);
+}
+.gf-create-wizard-strategy-title { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.gf-create-wizard-strategy-desc { font-size: 12px; color: var(--ink-mute); line-height: 1.45; }
+.gf-create-wizard-clone-pick { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+
+.gf-create-wizard-choose { display: flex; flex-direction: column; gap: 10px; }
+.gf-create-wizard-choose-controls { display: flex; gap: 10px; align-items: flex-end; }
+.gf-create-wizard-choose-controls .gf-set-input { flex: 1; }
+.gf-create-wizard-sort { display: flex; flex-direction: column; gap: 3px; }
+.gf-create-wizard-choose-actions {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-top: 2px;
+}
+.gf-create-wizard-selected-count {
+  font-size: 12px; color: var(--ink-mute);
+}
+.gf-create-wizard-list {
+  display: flex; flex-direction: column;
+  max-height: 320px; overflow-y: auto;
+  border: 1px solid var(--indigo-line);
+  border-radius: 8px;
+  background: color-mix(in oklch, var(--panel-deep) 50%, transparent);
+}
+.gf-create-wizard-list-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 12px;
+  font-size: 12.5px; color: var(--ink);
+  border-bottom: 1px solid var(--indigo-line);
+  cursor: pointer;
+}
+.gf-create-wizard-list-row:last-child { border-bottom: 0; }
+.gf-create-wizard-list-row:hover { background: var(--indigo-elev); }
+.gf-create-wizard-list-name {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+/* On-disk folder name, shown under the display name only when they differ.
+   Muted + monospace so it reads as a technical disambiguator, not a second
+   title. Truncates rather than wrapping a long Nexus-style folder. */
+.gf-create-wizard-list-folder {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10.5px;
+  color: var(--ink-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gf-create-wizard-list-meta {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11.5px; color: var(--ink-dim);
+}
+.gf-create-wizard-empty {
+  padding: 24px 12px; text-align: center; color: var(--ink-mute); font-size: 12.5px;
+}
+
+.gf-create-wizard-health-loading {
+  padding: 24px 12px; color: var(--ink-mute); font-size: 13px; text-align: center;
+}
+.gf-create-wizard-health-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.gf-create-wizard-health-list li {
+  padding: 10px 14px;
+  background: color-mix(in oklch, var(--panel-deep) 50%, transparent);
+  border: 1px solid var(--indigo-line);
+  border-radius: 8px;
+  font-size: 13px; color: var(--ink);
+}
+
+/* Expandable health rows — button reset + chevron disclosure */
+.gf-create-wizard-health-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  text-align: left;
+}
+.gf-create-wizard-health-chevron {
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+  transform: rotate(-90deg);
+  color: var(--ink-mute);
+}
+.gf-create-wizard-health-chevron.is-open {
+  transform: rotate(0deg);
+}
+.gf-create-wizard-health-hint {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gf);
+}
+.gf-create-wizard-health-mods {
+  list-style: none;
+  margin: 6px 0 0 22px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.gf-create-wizard-health-mods li {
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+
+.gf-create-wizard-finish { display: flex; flex-direction: column; gap: 12px; }
+.gf-create-wizard-share-hint {
+  font-size: 12px; color: var(--ink-mute); line-height: 1.5;
+  padding: 8px 12px;
+  background: color-mix(in oklch, var(--panel-deep) 40%, transparent);
+  border-radius: 6px;
+}
+.gf-create-wizard-error {
+  font-size: 12.5px; color: var(--danger-ink);
+  padding: 8px 12px;
+  background: color-mix(in oklch, var(--danger-deep) 10%, transparent);
+  border: 1px solid color-mix(in oklch, var(--danger-deep) 35%, transparent);
+  border-radius: 7px;
+}
+
+/* ── Side-out drawer (1.7.0) ─────────────────────────────────────────
+ * Used by HelpDrawer (topbar `?`). Backdrop covers the whole viewport
+ * so a click anywhere outside the drawer closes it; the drawer panel
+ * lives on the right edge. Z-index sits above the .gf-modal-back layer
+ * (50) but below the toast stack so toasts stay visible if a drawer
+ * action triggers one. */
+.gf-drawer-backdrop {
+  position: fixed; inset: 0;
+  background: color-mix(in oklch, var(--well-base) 60%, transparent);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  animation: gf-fade-in 0.18s ease-out;
+}
+.gf-drawer {
+  position: fixed; top: 0; bottom: 0;
+  width: 440px; max-width: 90vw;
+  background: var(--indigo-panel);
+  border-inline-start: 1px solid var(--indigo-line);
+  box-shadow: -8px 0 24px rgba(0,0,0,0.3);
+  display: flex; flex-direction: column;
+  animation: gf-drawer-slide-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gf-drawer-right { right: 0; }
+@keyframes gf-drawer-slide-in {
+  from { transform: translateX(100%); opacity: 0.4; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+.gf-drawer-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--indigo-line);
+  background: var(--indigo-side);
+}
+.gf-drawer-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.gf-drawer-body {
+  padding: 16px;
+  flex: 1;
+  overflow-y: auto;
+  /* Stack the Help cards with breathing room so the three color-coded
+     sections read as distinct groups. */
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Missing-bundles publish recovery panel ───────────────────────────
+ * Rendered inline inside PublishModal when share/reshare rejects with
+ * "missing bundles for N mod(s): …". Replaces the raw error toast with
+ * a recovery surface: per-mod status, repair button, auto-retry on
+ * full success, Open-folder fallback for failed repairs. */
+.gf-missing-bundles {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gf-missing-bundles-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background: color-mix(in oklch, var(--danger-deep) 10%, transparent);
+  border: 1px solid color-mix(in oklch, var(--danger-deep) 35%, transparent);
+  border-radius: 7px;
+}
+.gf-missing-bundles-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--danger-strong);
+}
+.gf-missing-bundles-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.gf-missing-bundles-body {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-mute);
+  line-height: 1.45;
+}
+.gf-missing-bundles-detail {
+  margin: 8px 0 0;
+  padding: 7px 8px;
+  max-height: 92px;
+  overflow: auto;
+  border: 1px solid color-mix(in oklch, var(--danger-edge) 28%, transparent);
+  border-radius: 5px;
+  background: color-mix(in oklch, var(--panel-deep) 62%, transparent);
+  color: var(--ink);
+  font-size: 11.5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.gf-missing-bundles-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gf-missing-bundles-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: color-mix(in oklch, var(--panel-deep) 50%, transparent);
+  border: 1px solid var(--indigo-line);
+  border-radius: 6px;
+  font-size: 12.5px;
+}
+.gf-missing-bundles-item.status-success { border-color: color-mix(in oklch, var(--ok) 40%, transparent); }
+.gf-missing-bundles-item.status-failed  { border-color: color-mix(in oklch, var(--danger-edge) 45%, transparent); }
+.gf-missing-bundles-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gf-missing-bundles-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--ink-mute);
+  font-variant-numeric: tabular-nums;
+}
+.gf-missing-bundles-status.status-pending { color: var(--ink-dim); }
+.gf-missing-bundles-status.status-repairing { color: var(--gf); }
+.gf-missing-bundles-status.status-success { color: var(--ok); }
+.gf-missing-bundles-status.status-failed { color: var(--danger-bright); }
+.gf-missing-bundles-status-icon { flex-shrink: 0; }
+.gf-missing-bundles-folder {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+.gf-missing-bundles-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+/* ── Inline help hints ─────────────────────────────────────────────
+   Small "?" icon next to a label that opens a short popover sourced
+   from the FAQ. The icon stays muted until hover/open so it doesn't
+   compete with the primary copy. The popover is positioned just below
+   the icon and has its own elevation so it sits above sibling content. */
+.gf-help-hint {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-start: 4px;
+}
+.gf-help-hint-btn {
+  background: none;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  opacity: 0.55;
+  color: inherit;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+.gf-help-hint-btn:hover,
+.gf-help-hint.open .gf-help-hint-btn {
+  opacity: 1;
+  background: var(--indigo-hover);
+}
+.gf-help-hint-btn:focus-visible {
+  outline: 2px solid var(--gf);
+  outline-offset: 2px;
+}
+.gf-help-hint-popover {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 0;
+  margin-top: 6px;
+  background: var(--bg-card, #1a1d22);
+  border: 1px solid var(--indigo-line, rgba(255, 255, 255, 0.1));
+  border-radius: 6px;
+  padding: 10px 12px;
+  max-width: 320px;
+  min-width: 220px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+  z-index: 100;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
+  text-align: start;
+}
+
+/* Dev Builds panel (sub-project E). */
+.gf-error { color: var(--danger); }
+.gf-badge {
+  display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 4px;
+  background: var(--indigo-line); color: var(--ink-dim); margin-inline-start: 6px; white-space: nowrap;
+}
+.gf-badge-current { background: var(--amber, #fbca04); color: #1a1a1a; }
+.gf-devbuilds-search {
+  display: flex; align-items: center; gap: 6px; margin: 8px 0;
+  border: 1px solid var(--indigo-line); border-radius: 6px; padding: 4px 8px;
+}
+.gf-devbuilds-search input { flex: 1; background: transparent; border: 0; color: inherit; outline: none; }
+.gf-devbuilds-list {
+  list-style: none; padding: 0; margin: 8px 0;
+  display: flex; flex-direction: column; gap: 6px;
+  max-height: 320px; overflow-y: auto;
+}
+.gf-devbuilds-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 6px 8px; border: 1px solid var(--indigo-line); border-radius: 6px;
+}
+.gf-devbuilds-meta { min-width: 0; }
+.gf-devbuilds-pr { display: flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+.gf-devbuilds-date { font-size: 12px; }
+.gf-devbuilds-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.gf-devbuilds-downloads summary { cursor: pointer; color: var(--ink-dim); font-size: 12px; list-style: none; }
+.gf-devbuilds-downloads summary::-webkit-details-marker { display: none; }
+.gf-devbuilds-dl-list { display: flex; flex-direction: column; gap: 2px; padding: 4px 0; }
+.gf-link-btn { background: transparent; border: 0; color: var(--indigo, #8ab4f8); cursor: pointer; text-align: start; padding: 2px 0; font-size: 12px; }
+.gf-devbuilds-foot { margin-top: 10px; }
+
+/* ── Row-menu customizer (Settings → General) ────────────────────── */
+.gf-row-menu-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.gf-row-menu-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px; border-radius: 7px;
+  border: 1px solid var(--indigo-line); background: var(--indigo-panel);
+  transition: background 0.13s ease, border-color 0.13s ease, box-shadow 0.13s ease, opacity 0.13s ease, transform 0.13s ease;
+  will-change: transform;
+}
+.gf-row-menu-item.is-hidden { opacity: 0.55; }
+.gf-row-menu-item.is-locked { opacity: 0.6; cursor: default; }
+.gf-row-menu-item.is-dragging {
+  opacity: 0.72;
+  transform: scale(0.985);
+  border-color: var(--gf-line);
+  box-shadow: 0 8px 18px color-mix(in oklch, var(--indigo-deep) 55%, transparent);
+}
+.gf-row-menu-item.is-drop-target {
+  border-color: var(--gf-line);
+  background: var(--indigo-elev);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--gf) 30%, transparent) inset;
+  transform: translateY(-1px);
+}
+.gf-row-menu-grip { display: inline-flex; cursor: grab; color: var(--ink-mute); }
+.gf-row-menu-grip:active { cursor: grabbing; }
+.gf-row-menu-item.is-locked .gf-row-menu-grip { cursor: default; visibility: hidden; }
+.gf-row-menu-ico { display: inline-flex; color: var(--ink-mute); }
+.gf-row-menu-label { flex: 1; min-width: 0; font-size: 13px; color: var(--ink); }
+.gf-row-menu-reorder-actions { display: inline-flex; align-items: center; gap: 2px; }
+.gf-row-menu-reorder-btn {
+  width: 24px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--indigo-line);
+  border-radius: 5px;
+  background: var(--indigo-side);
+  color: var(--ink-mute);
+  cursor: pointer;
+  padding: 0;
+}
+.gf-row-menu-reorder-btn:hover:not(:disabled) {
+  color: var(--ink);
+  border-color: var(--gf-line);
+  background: var(--indigo-elev);
+}
+.gf-row-menu-reorder-btn:focus-visible {
+  outline: 2px solid var(--gf);
+  outline-offset: 2px;
+}
+.gf-row-menu-reorder-btn:disabled {
+  cursor: default;
+  opacity: 0.38;
+}
+.gf-row-menu-locked { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+
+@media (max-width: 720px) {
+  .gf-version-cleanup-candidate {
+    grid-template-columns: minmax(160px, auto) minmax(0, 1fr);
+  }
+  .gf-version-cleanup-state,
+  .gf-version-cleanup-reason {
+    grid-column: 2;
+  }
+  .gf-version-cleanup-replacement {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr;
+  }
+  .gf-version-cleanup-foot {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .gf-version-cleanup-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gf-profile-library-row,
+  .gf-load-order-row,
+  .gf-row-menu-item {
+    transition: none;
+    will-change: auto;
+  }
+
+  .gf-profile-library-row.drag-over,
+  .gf-profile-library-row.dragging,
+  .gf-load-order-row.drag-over,
+  .gf-load-order-row.dragging,
+  .gf-row-menu-item.is-dragging,
+  .gf-row-menu-item.is-drop-target {
+    transform: none;
+  }
+}
+
+@keyframes gf-row-menu-flash {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--gf) 55%, transparent); }
+  100% { box-shadow: 0 0 0 8px transparent; }
+}
+.gf-row-menu-card-flash { animation: gf-row-menu-flash 1.1s ease-out; }
+
+/* ── 依存関係バッジ・つながり表示モーダル ───────────────────────────── */
+.gf-pill-dep {
+  cursor: pointer;
+  background: var(--indigo-pill);
+  color: var(--ink-mute);
+  border: 1px solid var(--indigo-line);
+}
+.gf-pill-dep:hover {
+  color: var(--ink);
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.gf-pill-dep-warn {
+  cursor: pointer;
+  background: color-mix(in oklch, var(--amber-glow) 18%, transparent);
+  color: var(--warn-pill-ink);
+  border: 1px solid color-mix(in oklch, var(--amber-glow) 34%, transparent);
+}
+.gf-pill-dep-warn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.gf-dep-modal {
+  width: min(760px, calc(100vw - 32px));
+  max-height: min(880px, 90vh);
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.gf-dep-modal-body {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gf-dep-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--indigo-line);
+  border-radius: 7px;
+  background: color-mix(in oklch, var(--well-base) 55%, transparent);
+}
+.gf-dep-summary-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+.gf-dep-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.gf-dep-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gf-dep-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--indigo-line);
+  background: var(--well-base);
+  min-width: 210px;
+  flex: 1 1 210px;
+}
+.gf-dep-search input {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12.5px;
+  width: 100%;
+  outline: none;
+}
+.gf-dep-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gf-dep-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--indigo-line);
+  border-radius: 6px;
+  background: var(--indigo-panel);
+}
+.gf-dep-row-btn {
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+}
+.gf-dep-row-btn:hover {
+  border-color: color-mix(in oklch, var(--gf) 50%, var(--indigo-line));
+}
+.gf-dep-row-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gf-dep-row-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.gf-dep-row-meta {
+  font-size: 11.5px;
+  color: var(--ink-mute);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.gf-dep-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.gf-dep-status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--indigo-line);
+  color: var(--ink-mute);
+}
+.gf-dep-status.is-active {
+  color: var(--ok);
+  border-color: color-mix(in oklch, var(--ok) 35%, transparent);
+  background: color-mix(in oklch, var(--ok) 14%, transparent);
+}
+.gf-dep-status.is-stored {
+  color: var(--warn-pill-ink);
+  border-color: color-mix(in oklch, var(--amber-glow) 35%, transparent);
+  background: color-mix(in oklch, var(--amber-glow) 16%, transparent);
+}
+.gf-dep-status.is-missing {
+  color: var(--danger);
+  border-color: color-mix(in oklch, var(--danger) 35%, transparent);
+  background: color-mix(in oklch, var(--danger) 14%, transparent);
+}
+.gf-dep-svg-wrap {
+  border: 1px solid var(--indigo-line);
+  border-radius: 7px;
+  background: color-mix(in oklch, var(--well-base) 55%, transparent);
+  padding: 8px;
+  overflow-x: auto;
+}
+.gf-dep-svg {
+  display: block;
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+}
+.gf-dep-svg-node {
+  cursor: pointer;
+}
+.gf-dep-svg-node:focus-visible rect {
+  stroke: var(--gf);
+  stroke-width: 2.2;
+}
+.gf-dep-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gf-dep-section-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.gf-dep-cycle-band {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in oklch, var(--warn-ink) 35%, transparent);
+  background: color-mix(in oklch, var(--warn-ink) 12%, transparent);
+  font-size: 12px;
+  color: var(--ink);
+}
+.gf-dep-cycle-band > svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--warn-ink);
+}
+.gf-dep-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+.gf-launch-health-resolvable {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in oklch, var(--ok) 32%, transparent);
+  background: color-mix(in oklch, var(--ok) 10%, transparent);
+}
+.gf-launch-health-resolvable-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.gf-launch-health-resolvable-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
