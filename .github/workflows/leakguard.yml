@@ -22,7 +22,7 @@ jobs:
           fetch-depth: 0
           # pull_request would check out GitHub's synthetic merge commit (account e-mail as author); scan the PR head itself
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install gitleaks (version pinned, checksum verified) and scan the whole history
