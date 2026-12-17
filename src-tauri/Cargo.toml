@@ -84,7 +84,7 @@ futures-util = "0.3"
 futures = "0.3"
 regex = "1"
 semver = "1"
-base64 = "0.22"
+base64 = "0.23"
 sysinfo = { version = "0.39", default-features = false, features = ["system"] }
 # Used by sharing.rs::upload_release_asset to safely encode asset
 # filenames into the `?name=<...>` query param of GitHub's release-asset
